@@ -4,8 +4,6 @@
 
 using namespace std;
 
-
-
 int nextStudentID = 1;
 int nextTestID = 1;
 int nextTestResultID = 1;
@@ -124,14 +122,14 @@ public:
 
 class SchoolSystem {
 public:
-    vector<Student> students;
-    vector<Course> courses;
-    vector<TestResult> testResults;
+    vector<Student> listOfStudent;
+    vector<Course> listOfTests;
+    vector<TestResult> listOfTestResults;
 
 public:
 
     void showAllStudents() const{
-        for (const auto& student : students) {
+        for (const auto& student : listOfStudent) {
             student.display();
         }
     }
@@ -139,36 +137,32 @@ public:
     void showAllTests() const{
 
 
-        for (const auto& test : courses) {
+        for (const auto& test : listOfTests) {
             test.display();
         }
     }
 
     void showAllTestResults() const{
 
-        for (const auto& testResult : testResults) {
+        for (const auto& testResult : listOfTestResults) {
             testResult.display();
         }
-
-
-
-
     }
 
     void showAllStudentsShort() const{
-        for (const auto& student : students) {
+        for (const auto& student : listOfStudent) {
             student.displayShort();
         }
     }
 
     void showAllTestsShort() const{
-        for (const auto& test : courses) {
+        for (const auto& test : listOfTests) {
             test.displayShort();
         }
     }
 
     void showAllTestResultsShort() const{
-        for (const auto& testResult : testResults) {
+        for (const auto& testResult : listOfTestResults) {
             testResult.displayShort();
         }
     }
@@ -181,7 +175,7 @@ public:
         cout << "Enter student email: " << endl;
         getline(cin, email);
 
-        students.push_back(Student(name, email));
+        listOfStudent.push_back(Student(name, email));
     }
 
     void editStudent() {
@@ -194,7 +188,7 @@ public:
         cin >> studentIndex;
         cin.ignore();
 
-        if(studentIndex >= students.size()+1){
+        if(studentIndex >= listOfStudent.size() + 1){
             return;
         }
         else if(studentIndex >=1){
@@ -206,21 +200,12 @@ public:
 
             studentIndex -= 1;
 
-            students[studentIndex].name = name;
-            students[studentIndex].email = email;
+            listOfStudent[studentIndex].name = name;
+            listOfStudent[studentIndex].email = email;
         }
         else {
             cout << "invalid integer" << endl;
         }
-        /*
-        for (auto student = students.begin(); student != students.end(); student++) {
-            if (student->ID == studentIndex) {
-                student->name = name;
-                student->email = email;
-                break;
-            }
-        }
-        */
     }
 
     void removeStudent() {
@@ -234,24 +219,17 @@ public:
 
         studentIndex -= 1;
 
-        if(studentIndex >= students.size()){
+        if(studentIndex >= listOfStudent.size()){
             return;
         }
         else if(studentIndex >=0){
 
-            while (recursiveStudentDelete((students.begin()+studentIndex)->ID));
+            while (recursiveStudentDelete((listOfStudent.begin() + studentIndex)->ID));
 
-            students.erase(students.begin()+studentIndex);
+            listOfStudent.erase(listOfStudent.begin() + studentIndex);
         }
 
 
-        /*
-        for (auto i = students.begin(); i != students.end(); i++) {
-            if (i->ID == studentID) {
-                students.erase(i);
-            }
-        }
-        */
     }
 
     void addTest() {
@@ -265,7 +243,7 @@ public:
         getline(cin, date);
 
 
-        courses.push_back(Course(courseName, testName, date));
+        listOfTests.push_back(Course(courseName, testName, date));
     }
 
     void editTest() {
@@ -278,7 +256,7 @@ public:
         cin.ignore();
 
 
-        if(testIndex == courses.size() + 1){
+        if(testIndex == listOfTests.size() + 1){
             return;
         }
         else if(testIndex >=1){
@@ -292,26 +270,14 @@ public:
 
 
             testIndex -= 1;
-            courses[testIndex].courseName = courseName;
-            courses[testIndex].testName = testName;
-            courses[testIndex].date = date;
+            listOfTests[testIndex].courseName = courseName;
+            listOfTests[testIndex].testName = testName;
+            listOfTests[testIndex].date = date;
         }
         else {
             cout << "invalid integer" << endl;
         }
 
-
-
-        /*
-        for (auto test = courses.begin(); test != courses.end(); test++) {
-            if (test->ID == testID) {
-                test->courseName = courseName;
-                test->testName = testName;
-                test->date = dateTime;
-                break;
-            }
-        }
-        */
     }
 
     void removeTest() {
@@ -323,12 +289,12 @@ public:
         cin >> testIndex;
         cin.ignore();
 
-        if(testIndex == courses.size() + 1){
+        if(testIndex == listOfTests.size() + 1){
             return;
         }
         else if(testIndex >=1){
             testIndex -= 1;
-            courses.erase(courses.begin() + testIndex);
+            listOfTests.erase(listOfTests.begin() + testIndex);
 
         }
 
@@ -351,13 +317,13 @@ public:
         cin.ignore();
 
 
-        int studentID = students[studentIndex-1].ID;
-        string courseName = courses[testIndex - 1].courseName;
-        int courseID = courses[testIndex - 1].ID;
-        string testName = courses[testIndex - 1].testName;
+        int studentID = listOfStudent[studentIndex - 1].ID;
+        string courseName = listOfTests[testIndex - 1].courseName;
+        int courseID = listOfTests[testIndex - 1].ID;
+        string testName = listOfTests[testIndex - 1].testName;
 
 
-        testResults.push_back(TestResult(studentID, courseName, courseID, testName, grade));
+        listOfTestResults.push_back(TestResult(studentID, courseName, courseID, testName, grade));
     }
 
     void editTestResult() {
@@ -371,7 +337,7 @@ public:
 
         studentIndex -= 1;
 
-        if(studentIndex >= students.size()){
+        if(studentIndex >= listOfStudent.size()){
             return;
         }
         else if(studentIndex >=0){
@@ -383,7 +349,7 @@ public:
 
             testIndex -= 1;
 
-            if(testIndex >= courses.size()){
+            if(testIndex >= listOfTests.size()){
                 return;
             }
             else if(testIndex >=0){
@@ -392,8 +358,8 @@ public:
                 cin.ignore();
 
                 // look for already set grade for the student in the course
-                for (TestResult &testResult : testResults) {
-                    if (testResult.studentID == students[studentIndex].ID && testResult.courseID == courses[testIndex].ID){
+                for (TestResult &testResult : listOfTestResults) {
+                    if (testResult.studentID == listOfStudent[studentIndex].ID && testResult.courseID == listOfTests[testIndex].ID){
                         testResult.grade = grade;
                         cout << "found grade to change" << endl;
                         return;
@@ -403,16 +369,13 @@ public:
                 cout << "did not find grade to change" << endl;
 
                 //set grade if not
-                int studentID = students[studentIndex].ID;
-                string courseName = courses[testIndex].courseName;
-                int courseID = courses[testIndex].ID;
-                string testName = courses[testIndex].testName;
+                int studentID = listOfStudent[studentIndex].ID;
+                string courseName = listOfTests[testIndex].courseName;
+                int courseID = listOfTests[testIndex].ID;
+                string testName = listOfTests[testIndex].testName;
 
-                testResults.push_back(TestResult(studentID, courseName, courseID, testName, grade));
-
+                listOfTestResults.push_back(TestResult(studentID, courseName, courseID, testName, grade));
             }
-
-
         }
     }
 
@@ -428,7 +391,7 @@ public:
 
         studentIndex -= 1;
 
-        if(studentIndex >= students.size()){
+        if(studentIndex >= listOfStudent.size()){
             return;
         }
         else if(studentIndex >=0){
@@ -440,20 +403,20 @@ public:
 
             testIndex -= 1;
 
-            if(testIndex >= courses.size()){
+            if(testIndex >= listOfTests.size()){
                 return;
             }
             else if(testIndex >=0){
 
                 // look for already set grade for the student in the course
-                for (TestResult &testResult : testResults) {
-                    if (testResult.studentID == students[studentIndex].ID && testResult.courseID == courses[testIndex].ID){
+                for (TestResult &testResult : listOfTestResults) {
+                    if (testResult.studentID == listOfStudent[studentIndex].ID && testResult.courseID == listOfTests[testIndex].ID){
                         testResultIDToDelete = testResult.ID;
                         cout << "found grade to delete" << endl;
 
-                        for (int i = 0; i < testResults.size(); ++i) {
-                            if (testResults[i].ID == testResultIDToDelete) {
-                                testResults.erase(testResults.begin()+i);
+                        for (int i = 0; i < listOfTestResults.size(); ++i) {
+                            if (listOfTestResults[i].ID == testResultIDToDelete) {
+                                listOfTestResults.erase(listOfTestResults.begin() + i);
                             }
                         }
                         return;
@@ -467,67 +430,11 @@ public:
         }
     }
 
-    /*
-    void removeTestResult() {
-
-        int studentIndex, testIndex, testResultIDToDelete;
-
-        showAllStudentsShort();
-        cout << "Enter student to remove result from: " << endl;
-        cin >> studentIndex;
-        cin.ignore();
-
-        studentIndex -= 1;
-
-        if(studentIndex >= students.size()){
-            return;
-        }
-        else if(studentIndex >=0){
-
-            showAllTestsShort();
-            cout << "Enter testResult to remove: " << endl;
-            cin >> testIndex;
-            cin.ignore();
-
-            testIndex -= 1;
-
-            if(testIndex >= courses.size()){
-                return;
-            }
-            else if(testIndex >=0){
-
-                // look for already set grade for the student in the course
-                for (TestResult &testResult : testResults) {
-                    if (testResult.studentID == students[studentIndex].ID && testResult.courseID == courses[testIndex].ID){
-
-                        cout
-                        << testResult.studentID
-                        << students[studentIndex].ID
-                        << testResult.courseID
-                        << courses[testIndex].ID
-                        << endl;
-
-                        testResultIDToDelete = testResult.ID;
-                        cout << "found grade to delete" << endl;
-
-                        for (int i = 0; i < testResults.size(); ++i) {
-                            if (testResults[i].ID == testResultIDToDelete) {
-                                testResults.erase(testResults.begin()+i);
-                                return;
-                            }
-                        }
-                    }
-                }
-                cout << "did not find grade to delete" << endl;
-            }
-        }
-    }
-    */
 
     bool recursiveStudentDelete(int studentID){
-        for (int i = 0; i < testResults.size(); ++i) {
-            if (testResults[i].studentID == studentID) {
-                testResults.erase(testResults.begin()+i);
+        for (int i = 0; i < listOfTestResults.size(); ++i) {
+            if (listOfTestResults[i].studentID == studentID) {
+                listOfTestResults.erase(listOfTestResults.begin() + i);
                 return true;
             }
         }
@@ -554,7 +461,6 @@ int main() {
     int choice;
 
     do {
-        /*
         cout << R"(
 Please choose:
 
@@ -573,7 +479,6 @@ Please choose:
 10. Show all info
 11. Exit
 )" << endl;;
-         */
 
         cin >> choice;
         cin.ignore();
@@ -584,42 +489,34 @@ Please choose:
                 break;
             }
             case 2: {
-
                 schoolSystem.editStudent();
                 break;
             }
             case 3: {
-
                 schoolSystem.removeStudent();
                 break;
             }
             case 4: {
-
                 schoolSystem.addTest();
                 break;
             }
             case 5: {
-
                 schoolSystem.editTest();
                 break;
             }
             case 6: {
-
                 schoolSystem.removeTest();
                 break;
             }
             case 7: {
-
                 schoolSystem.addTestResult();
                 break;
             }
             case 8: {
-
                 schoolSystem.editTestResult();
                 break;
             }
             case 9: {
-
                 schoolSystem.removeTestResult();
                 break;
             }
