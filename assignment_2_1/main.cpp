@@ -5,6 +5,7 @@
 #include <map>
 #include <string>
 #include <stdexcept>
+#include <algorithm>
 
 using namespace std;
 
@@ -14,7 +15,7 @@ map<int, vector<string>> readCSV(const string& filename) {
 
     /*check that the file actually opened
      * this is fun when the debugger opens in a different way than the executable.
-     * Maybe i should make add a way to check if it is in debug or not
+     * Maybe I should make add a way to check if it is in debug or not
     */
     if (!file.is_open()) {
         cerr << "Error opening the file: " << filename << endl;
@@ -22,10 +23,12 @@ map<int, vector<string>> readCSV(const string& filename) {
     }
 
     string line;
-    // Skip the header line (After working with SQL i am tempted to make it so that you can reference the cells by what their header is called)
+    // Skip the header line (After working with SQL I am tempted to make it so that you can reference the cells by what their header is called)
     getline(file, line);
 
     while (getline(file, line)) {
+        //remove "
+        line.erase(remove(line.begin(), line.end(), '\"'), line.end());
         stringstream ss(line);
         string cell;
         int identifier;
@@ -56,9 +59,9 @@ map<int, vector<string>> readCSV(const string& filename) {
 }
 
 int main() {
-    const string Customers = R"(../customers.csv)";
-    const string Orders = R"(../orders.csv)";
-    const string Products = R"(../products.csv)";
+    const string Customers = R"(customers.csv)";
+    const string Orders = R"(orders.csv)";
+    const string Products = R"(products.csv)";
 
     map<int, vector<string>> Customersdata = readCSV(Customers);
     map<int, vector<string>> Ordersdata = readCSV(Orders);
@@ -67,31 +70,55 @@ int main() {
     // Display the data for Customers
     cout << "Customers data:" << endl;
     for (const auto& entry : Customersdata) {
-        cout << "Identifier: " << entry.first << " ";
-        for (const auto& cell : entry.second) {
-            cout << cell << " ";
-        }
-        cout << endl;
+        cout  << "Customer: " << entry.second[0] << ", " << entry.second[1] << endl;
     }
 
-    // Display the data for Orders
-    cout << "\nOrders data:" << endl;
-    for (const auto& entry : Ordersdata) {
-        cout << "Identifier: " << entry.first << " ";
-        for (const auto& cell : entry.second) {
-            cout << cell << " ";
-        }
-        cout << endl;
-    }
 
     // Display the data for Products
     cout << "\nProducts data:" << endl;
     for (const auto& entry : Productsdata) {
-        cout << "Identifier: " << entry.first << " ";
-        for (const auto& cell : entry.second) {
-            cout << cell << " ";
+        cout  << "Product: " << entry.second[0] << ", " << entry.second[1] << endl;
+    }
+
+
+    cout << "\nTotal Amount ordered per product:" << endl;
+    for (const auto& products : Productsdata) {
+        int i = 0;
+        for (const auto& entry : Ordersdata) {
+            if (entry.second[1] == to_string(products.first)){
+                i += stoi(entry.second[2]);
+            }
         }
-        cout << endl;
+        cout << products.second[0] << " amount: " << i << endl;
+    }
+
+
+
+    cout << "\nTotal money spent per product:" << endl;
+    for (const auto& products : Productsdata) {
+        int i = 0;
+        for (const auto& entry : Ordersdata) {
+            if (entry.second[1] == to_string(products.first)){
+                i += stoi(products.second[1])*stoi(entry.second[2]);
+            }
+        }
+        cout << products.second[0] << " gross income: " << i << endl;
+    }
+
+
+    cout << "\nTotal money spent per customer:" << endl;
+    //iterate over costumerss
+    for (const auto& customers : Customersdata) {
+        int i = 0;
+        //iterate over order data
+        for (const auto& entry : Ordersdata) {
+            //if the order belongs to the costumer
+            if (entry.second[0] == to_string(customers.first)){
+                //add the product(ammount) * product(price)
+                i += stoi(Productsdata[stoi(entry.second[1])][1]) * stoi(entry.second[2]);
+            }
+        }
+        cout  << customers.second[0] << " money spent: " << i << endl;
     }
 
     return 0;

@@ -41,14 +41,14 @@ public:
 };
 
 
-class Course {
+class Test {
 public:
     int ID;
     string courseName;
     string testName;
     string date;
 
-    Course(const string& courseName, const string& testName, const string& date){
+    Test(const string& courseName, const string& testName, const string& date){
         this->ID = nextTestID;
         this->courseName = courseName;
         this->testName = testName;
@@ -123,7 +123,7 @@ public:
 class SchoolSystem {
 public:
     vector<Student> listOfStudent;
-    vector<Course> listOfTests;
+    vector<Test> listOfTests;
     vector<TestResult> listOfTestResults;
 
 public:
@@ -161,11 +161,13 @@ public:
         }
     }
 
+    /*  Not used
     void showAllTestResultsShort() const{
         for (const auto& testResult : listOfTestResults) {
             testResult.displayShort();
         }
     }
+    */
 
     void addStudent() {
 
@@ -243,7 +245,7 @@ public:
         getline(cin, date);
 
 
-        listOfTests.push_back(Course(courseName, testName, date));
+        listOfTests.push_back(Test(courseName, testName, date));
     }
 
     void editTest() {
@@ -379,7 +381,6 @@ public:
         }
     }
 
-
     void removeTestResult() {
 
         int studentIndex, testIndex, testResultIDToDelete;
@@ -430,7 +431,6 @@ public:
         }
     }
 
-
     bool recursiveStudentDelete(int studentID){
         for (int i = 0; i < listOfTestResults.size(); ++i) {
             if (listOfTestResults[i].studentID == studentID) {
@@ -440,8 +440,6 @@ public:
         }
         return false;
     }
-
-
 
     void showAllInfo() const {
 
@@ -484,42 +482,33 @@ Please choose:
         cin.ignore();
 
         switch (choice) {
-            case 1: {
+            case 1:
                 schoolSystem.addStudent();
                 break;
-            }
-            case 2: {
+            case 2:
                 schoolSystem.editStudent();
                 break;
-            }
-            case 3: {
+            case 3:
                 schoolSystem.removeStudent();
                 break;
-            }
-            case 4: {
+            case 4:
                 schoolSystem.addTest();
                 break;
-            }
-            case 5: {
+            case 5:
                 schoolSystem.editTest();
                 break;
-            }
-            case 6: {
+            case 6:
                 schoolSystem.removeTest();
                 break;
-            }
-            case 7: {
+            case 7:
                 schoolSystem.addTestResult();
                 break;
-            }
-            case 8: {
+            case 8:
                 schoolSystem.editTestResult();
                 break;
-            }
-            case 9: {
+            case 9:
                 schoolSystem.removeTestResult();
                 break;
-            }
             case 10:
                 schoolSystem.showAllInfo();
                 break;
