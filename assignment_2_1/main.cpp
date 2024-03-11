@@ -38,7 +38,7 @@ map<int, vector<string>> readCSV(const string& filename) {
             try {
                 identifier = stoi(cell);
             } catch (const std::invalid_argument& e) {
-                //this was needed as i forgot the headers also exist
+                //this was needed as I forgot the headers also exist
                 cerr << "Error converting to integer in line: " << line << endl;
                 continue;
             }
