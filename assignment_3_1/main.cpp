@@ -2,8 +2,6 @@
 
 #include "SQLiteCpp/SQLiteCpp.h"
 
-
-
 using namespace std;
 
 
@@ -13,38 +11,36 @@ void readAllStudents(SQLite::Database &db) {
 
 
     //Check if any results came
-    if (query.executeStep()){
+    if (query.executeStep()){   //query.executeStep() will step into next row.
         // Loop through each row of the result set
         do {
-            // Access columns by index or name
             cout << "id: " << query.getColumn(0)
                  << ", name: " << query.getColumn("name").getText()
                  << ", email: " << query.getColumn("email").getText()
                  << ", year: " << query.getColumn("year").getText()
                  << endl;
-        }while (query.executeStep());
+        }while (query.executeStep());   //need to have this at the end so that it does not skip over the results
     }
     else{
         cout << "No students found" << endl;
     }
 }
+
 void getStudentById(SQLite::Database &db) {
-    int id; // For example
+    int id;
 
     cout << "pick an ID to show" << endl;
     cin >> id;
-// Prepare the query with a placeholder
+    // Prepare the query with a placeholder
     SQLite::Statement query(db, "SELECT * FROM students WHERE id = ?");
 
     query.bind(1, id);
-
-// Bind the value of 'id' to the placeholder
+    // Bind the value of 'id' to the placeholder
 
     //Check if any results came
     if (query.executeStep()){
         // Loop through each row of the result set
         do {
-            // Access columns by index or name
             cout << "id: " << query.getColumn(0)
                  << ", name: " << query.getColumn("name").getText()
                  << ", email: " << query.getColumn("email").getText()
@@ -56,14 +52,15 @@ void getStudentById(SQLite::Database &db) {
         cout << "No students found" << endl;
     }
 }
+
 void addStudent(SQLite::Database &db) {
-    // Create a query
-// Your variable 'id' containing the ID value
-    string name; // For example
+    //init vars
+    string name;
     string email;
     int year;
 
 
+    //get the vlaues
     cout << "Student name: " << endl;
     getline(cin, name);
 
@@ -74,8 +71,6 @@ void addStudent(SQLite::Database &db) {
     cin >> year;
 
 
-
-
     // Prepare the INSERT query with bind parameters
     SQLite::Statement query(db, "INSERT INTO students (name, email, year) VALUES (?, ?, ?)");
 
@@ -84,7 +79,6 @@ void addStudent(SQLite::Database &db) {
     query.bind(2, email);
     query.bind(3, year);
 
-    // Execute the INSERT query
 
     try{
 
@@ -99,9 +93,9 @@ void addStudent(SQLite::Database &db) {
         std::cerr << "SQLite error: " << e.what() << std::endl;
     }
 }
+
 void editStudent(SQLite::Database &db) {
-    // Create a query
-// Your variable 'id' containing the ID value
+
     int id;
     string name; // For example
     string email;
@@ -130,7 +124,7 @@ void editStudent(SQLite::Database &db) {
 
 
 
-    // Prepare the INSERT query with bind parameters
+    // Prepare the UPDATE query with bind parameters
     SQLite::Statement query(db, "UPDATE students SET name = ?, email = ?, year = ? WHERE ID = ?");
 
     // Bind the values to the parameters
@@ -140,11 +134,10 @@ void editStudent(SQLite::Database &db) {
     query.bind(4, id);
 
 
-    // Execute the INSERT query
 
     try{
 
-        // Execute the INSERT query
+        // Execute the UPDATE query
         query.exec();
 
         std::cout << "Student was edited successfully" << std::endl;
@@ -152,15 +145,18 @@ void editStudent(SQLite::Database &db) {
         std::cerr << "SQLite error: " << e.what() << std::endl;
     }
 }
+
 void remStudent(SQLite::Database &db) {
 
     int id;
 
 
-    cout << "Enter the student ID to edit: ";
+    cout << "Enter the student ID to delete: ";
     cin >> id;
     cin.get();
 
+
+    //see if the student excists
     SQLite::Statement testQ(db, "SELECT * FROM students WHERE ID = ?");
     testQ.bind(1, id);
 
@@ -171,7 +167,7 @@ void remStudent(SQLite::Database &db) {
 
 
 
-    // Prepare the INSERT query with bind parameters
+    // Prepare the DELETE query with bind parameters
     SQLite::Statement query(db, "DELETE FROM students WHERE ID = ?");
 
     // Bind the values to the parameters
@@ -179,11 +175,9 @@ void remStudent(SQLite::Database &db) {
     query.bind(1, id);
 
 
-    // Execute the INSERT query
-
     try{
 
-        // Execute the INSERT query
+        // Execute the DELETE query
         query.exec();
 
         std::cout << "Student was removed successfully" << std::endl;
@@ -191,26 +185,15 @@ void remStudent(SQLite::Database &db) {
         std::cerr << "SQLite error: " << e.what() << std::endl;
     }
 }
-void search(SQLite::Database &db) {
-    // Create a query
-// Your variable 'id' containing the ID value
-    string name;
 
+void search(SQLite::Database &db) {
+    string name;
 
     cout << "Enter the Search criteria: ";
     getline(cin, name);
 
-
-
-    // Prepare the INSERT query with bind parameters
     SQLite::Statement query(db, "SELECT * FROM Students WHERE name like ?");
-
-    // Bind the values to the parameters
-
     query.bind(1, name);
-
-
-    // Execute the INSERT query
 
     try{
         //Check if any results came
@@ -261,7 +244,7 @@ int main() {
     try {
         // Open the database
 
-
+        //if i am running local or testing with autograder
         if (debug){
             dbConnectionString = R"(C:\Users\sondr\IKT103G24V\assignments\solutions\assignment_3_1\school.sqlite)";
         }
@@ -306,11 +289,11 @@ int main() {
         } while (choice != 7);
 
 
-    } catch (std::exception const& e) {
+    } catch (exception const& e) {
         cerr << "SQLite error: " << e.what() << endl;
         return EXIT_FAILURE;
     }
-    cout << "Hello, World!" << std::endl;
+    cout << "Hello, World!" << endl;
     return 0;
 }
 
