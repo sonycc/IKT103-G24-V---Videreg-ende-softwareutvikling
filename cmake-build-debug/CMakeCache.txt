@@ -240,6 +240,15 @@ CMAKE_STRIP:FILEPATH=C:/Program Files/JetBrains/CLion 2023.2.2/bin/mingw/bin/str
 CMAKE_VERBOSE_MAKEFILE:BOOL=FALSE
 
 //Value Computed by CMake
+assignment_3_1_BINARY_DIR:STATIC=C:/Users/sondr/IKT103G24V/prosjekt/cmake-build-debug
+
+//Value Computed by CMake
+assignment_3_1_IS_TOP_LEVEL:STATIC=ON
+
+//Value Computed by CMake
+assignment_3_1_SOURCE_DIR:STATIC=C:/Users/sondr/IKT103G24V/prosjekt
+
+//Value Computed by CMake
 prosjekt_BINARY_DIR:STATIC=C:/Users/sondr/IKT103G24V/prosjekt/cmake-build-debug
 
 //Value Computed by CMake
