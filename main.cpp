@@ -910,7 +910,7 @@ void unassignCarFromCustomer(){
             cout << "No rental found" << endl;
             cout << "Try again? (Y/N)" << endl;
             if (queryAnswer == "Yes" or queryAnswer == "yes" or queryAnswer == "Y" or queryAnswer == "y") {
-                
+
             } else if (queryAnswer == "No" or queryAnswer == "no" or queryAnswer == "N" or queryAnswer == "n") {
                 return;
             } else {
