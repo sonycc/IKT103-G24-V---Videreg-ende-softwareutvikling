@@ -229,4 +229,7 @@ CMakeFiles/prosjekt.dir/main.cpp.obj: \
  C:\Users\sondr\IKT103G24V\Prosjekt\consoleFunctionality/debugs.h \
  C:\Users\sondr\IKT103G24V\Prosjekt\consoleFunctionality/helperFuncts.h \
  C:\Users\sondr\IKT103G24V\Prosjekt\consoleFunctionality/carStuff.h \
- C:\Users\sondr\IKT103G24V\Prosjekt\consoleFunctionality/customerStuff.h
+ C:\Users\sondr\IKT103G24V\Prosjekt\consoleFunctionality/customerStuff.h \
+ C:\Users\sondr\IKT103G24V\Prosjekt\consoleFunctionality/bookingStuff.h \
+ C:\Users\sondr\IKT103G24V\Prosjekt\consoleFunctionality/importExportStuff.h \
+ C:\Users\sondr\IKT103G24V\Prosjekt\consoleFunctionality/menuStuff.h

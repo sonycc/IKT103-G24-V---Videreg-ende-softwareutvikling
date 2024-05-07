@@ -186,6 +186,12 @@
 		<Unit filename="C:/Users/sondr/IKT103G24V/Prosjekt/consoleFunctionality/SQLiteManager.h">
 			<Option target="prosjekt"/>
 		</Unit>
+		<Unit filename="C:/Users/sondr/IKT103G24V/Prosjekt/consoleFunctionality/bookingStuff.cpp">
+			<Option target="prosjekt"/>
+		</Unit>
+		<Unit filename="C:/Users/sondr/IKT103G24V/Prosjekt/consoleFunctionality/bookingStuff.h">
+			<Option target="prosjekt"/>
+		</Unit>
 		<Unit filename="C:/Users/sondr/IKT103G24V/Prosjekt/consoleFunctionality/carStuff.cpp">
 			<Option target="prosjekt"/>
 		</Unit>
@@ -210,10 +216,22 @@
 		<Unit filename="C:/Users/sondr/IKT103G24V/Prosjekt/consoleFunctionality/helperFuncts.h">
 			<Option target="prosjekt"/>
 		</Unit>
+		<Unit filename="C:/Users/sondr/IKT103G24V/Prosjekt/consoleFunctionality/importExportStuff.cpp">
+			<Option target="prosjekt"/>
+		</Unit>
+		<Unit filename="C:/Users/sondr/IKT103G24V/Prosjekt/consoleFunctionality/importExportStuff.h">
+			<Option target="prosjekt"/>
+		</Unit>
 		<Unit filename="C:/Users/sondr/IKT103G24V/Prosjekt/consoleFunctionality/infoDisplayment.cpp">
 			<Option target="prosjekt"/>
 		</Unit>
 		<Unit filename="C:/Users/sondr/IKT103G24V/Prosjekt/consoleFunctionality/infoDisplayment.h">
+			<Option target="prosjekt"/>
+		</Unit>
+		<Unit filename="C:/Users/sondr/IKT103G24V/Prosjekt/consoleFunctionality/menuStuff.cpp">
+			<Option target="prosjekt"/>
+		</Unit>
+		<Unit filename="C:/Users/sondr/IKT103G24V/Prosjekt/consoleFunctionality/menuStuff.h">
 			<Option target="prosjekt"/>
 		</Unit>
 		<Unit filename="C:/Users/sondr/IKT103G24V/Prosjekt/main.cpp">

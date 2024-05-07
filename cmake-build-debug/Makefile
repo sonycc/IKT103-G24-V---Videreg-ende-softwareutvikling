@@ -178,6 +178,30 @@ consoleFunctionality/SQLiteManager.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\prosjekt.dir\build.make CMakeFiles/prosjekt.dir/consoleFunctionality/SQLiteManager.cpp.s
 .PHONY : consoleFunctionality/SQLiteManager.cpp.s
 
+consoleFunctionality/bookingStuff.obj: consoleFunctionality/bookingStuff.cpp.obj
+.PHONY : consoleFunctionality/bookingStuff.obj
+
+# target to build an object file
+consoleFunctionality/bookingStuff.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\prosjekt.dir\build.make CMakeFiles/prosjekt.dir/consoleFunctionality/bookingStuff.cpp.obj
+.PHONY : consoleFunctionality/bookingStuff.cpp.obj
+
+consoleFunctionality/bookingStuff.i: consoleFunctionality/bookingStuff.cpp.i
+.PHONY : consoleFunctionality/bookingStuff.i
+
+# target to preprocess a source file
+consoleFunctionality/bookingStuff.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\prosjekt.dir\build.make CMakeFiles/prosjekt.dir/consoleFunctionality/bookingStuff.cpp.i
+.PHONY : consoleFunctionality/bookingStuff.cpp.i
+
+consoleFunctionality/bookingStuff.s: consoleFunctionality/bookingStuff.cpp.s
+.PHONY : consoleFunctionality/bookingStuff.s
+
+# target to generate assembly for a file
+consoleFunctionality/bookingStuff.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\prosjekt.dir\build.make CMakeFiles/prosjekt.dir/consoleFunctionality/bookingStuff.cpp.s
+.PHONY : consoleFunctionality/bookingStuff.cpp.s
+
 consoleFunctionality/carStuff.obj: consoleFunctionality/carStuff.cpp.obj
 .PHONY : consoleFunctionality/carStuff.obj
 
@@ -274,6 +298,30 @@ consoleFunctionality/helperFuncts.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\prosjekt.dir\build.make CMakeFiles/prosjekt.dir/consoleFunctionality/helperFuncts.cpp.s
 .PHONY : consoleFunctionality/helperFuncts.cpp.s
 
+consoleFunctionality/importExportStuff.obj: consoleFunctionality/importExportStuff.cpp.obj
+.PHONY : consoleFunctionality/importExportStuff.obj
+
+# target to build an object file
+consoleFunctionality/importExportStuff.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\prosjekt.dir\build.make CMakeFiles/prosjekt.dir/consoleFunctionality/importExportStuff.cpp.obj
+.PHONY : consoleFunctionality/importExportStuff.cpp.obj
+
+consoleFunctionality/importExportStuff.i: consoleFunctionality/importExportStuff.cpp.i
+.PHONY : consoleFunctionality/importExportStuff.i
+
+# target to preprocess a source file
+consoleFunctionality/importExportStuff.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\prosjekt.dir\build.make CMakeFiles/prosjekt.dir/consoleFunctionality/importExportStuff.cpp.i
+.PHONY : consoleFunctionality/importExportStuff.cpp.i
+
+consoleFunctionality/importExportStuff.s: consoleFunctionality/importExportStuff.cpp.s
+.PHONY : consoleFunctionality/importExportStuff.s
+
+# target to generate assembly for a file
+consoleFunctionality/importExportStuff.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\prosjekt.dir\build.make CMakeFiles/prosjekt.dir/consoleFunctionality/importExportStuff.cpp.s
+.PHONY : consoleFunctionality/importExportStuff.cpp.s
+
 consoleFunctionality/infoDisplayment.obj: consoleFunctionality/infoDisplayment.cpp.obj
 .PHONY : consoleFunctionality/infoDisplayment.obj
 
@@ -297,6 +345,30 @@ consoleFunctionality/infoDisplayment.s: consoleFunctionality/infoDisplayment.cpp
 consoleFunctionality/infoDisplayment.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\prosjekt.dir\build.make CMakeFiles/prosjekt.dir/consoleFunctionality/infoDisplayment.cpp.s
 .PHONY : consoleFunctionality/infoDisplayment.cpp.s
+
+consoleFunctionality/menuStuff.obj: consoleFunctionality/menuStuff.cpp.obj
+.PHONY : consoleFunctionality/menuStuff.obj
+
+# target to build an object file
+consoleFunctionality/menuStuff.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\prosjekt.dir\build.make CMakeFiles/prosjekt.dir/consoleFunctionality/menuStuff.cpp.obj
+.PHONY : consoleFunctionality/menuStuff.cpp.obj
+
+consoleFunctionality/menuStuff.i: consoleFunctionality/menuStuff.cpp.i
+.PHONY : consoleFunctionality/menuStuff.i
+
+# target to preprocess a source file
+consoleFunctionality/menuStuff.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\prosjekt.dir\build.make CMakeFiles/prosjekt.dir/consoleFunctionality/menuStuff.cpp.i
+.PHONY : consoleFunctionality/menuStuff.cpp.i
+
+consoleFunctionality/menuStuff.s: consoleFunctionality/menuStuff.cpp.s
+.PHONY : consoleFunctionality/menuStuff.s
+
+# target to generate assembly for a file
+consoleFunctionality/menuStuff.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\prosjekt.dir\build.make CMakeFiles/prosjekt.dir/consoleFunctionality/menuStuff.cpp.s
+.PHONY : consoleFunctionality/menuStuff.cpp.s
 
 main.obj: main.cpp.obj
 .PHONY : main.obj
@@ -528,6 +600,9 @@ help:
 	@echo ... consoleFunctionality/SQLiteManager.obj
 	@echo ... consoleFunctionality/SQLiteManager.i
 	@echo ... consoleFunctionality/SQLiteManager.s
+	@echo ... consoleFunctionality/bookingStuff.obj
+	@echo ... consoleFunctionality/bookingStuff.i
+	@echo ... consoleFunctionality/bookingStuff.s
 	@echo ... consoleFunctionality/carStuff.obj
 	@echo ... consoleFunctionality/carStuff.i
 	@echo ... consoleFunctionality/carStuff.s
@@ -540,9 +615,15 @@ help:
 	@echo ... consoleFunctionality/helperFuncts.obj
 	@echo ... consoleFunctionality/helperFuncts.i
 	@echo ... consoleFunctionality/helperFuncts.s
+	@echo ... consoleFunctionality/importExportStuff.obj
+	@echo ... consoleFunctionality/importExportStuff.i
+	@echo ... consoleFunctionality/importExportStuff.s
 	@echo ... consoleFunctionality/infoDisplayment.obj
 	@echo ... consoleFunctionality/infoDisplayment.i
 	@echo ... consoleFunctionality/infoDisplayment.s
+	@echo ... consoleFunctionality/menuStuff.obj
+	@echo ... consoleFunctionality/menuStuff.i
+	@echo ... consoleFunctionality/menuStuff.s
 	@echo ... main.obj
 	@echo ... main.i
 	@echo ... main.s

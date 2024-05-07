@@ -41,5 +41,12 @@ add_executable(prosjekt main.cpp
         consoleFunctionality/customerStuff.cpp
         consoleFunctionality/customerStuff.h
         consoleFunctionality/infoDisplayment.cpp
-        consoleFunctionality/infoDisplayment.h)
+        consoleFunctionality/infoDisplayment.h
+        consoleFunctionality/menuStuff.cpp
+        consoleFunctionality/menuStuff.h
+        consoleFunctionality/bookingStuff.cpp
+        consoleFunctionality/bookingStuff.h
+        consoleFunctionality/importExportStuff.cpp
+        consoleFunctionality/importExportStuff.h
+)
 target_link_libraries(prosjekt sqlite3 sqlitecpp)

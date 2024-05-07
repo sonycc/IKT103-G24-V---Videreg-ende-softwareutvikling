@@ -173,6 +173,51 @@ CMakeFiles/prosjekt.dir/consoleFunctionality/infoDisplayment.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/prosjekt.dir/consoleFunctionality/infoDisplayment.cpp.s"
 	C:\Users\sondr\AppData\Local\Programs\CLion\bin\mingw\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\sondr\IKT103G24V\Prosjekt\consoleFunctionality\infoDisplayment.cpp -o CMakeFiles\prosjekt.dir\consoleFunctionality\infoDisplayment.cpp.s
 
+CMakeFiles/prosjekt.dir/consoleFunctionality/menuStuff.cpp.obj: CMakeFiles/prosjekt.dir/flags.make
+CMakeFiles/prosjekt.dir/consoleFunctionality/menuStuff.cpp.obj: CMakeFiles/prosjekt.dir/includes_CXX.rsp
+CMakeFiles/prosjekt.dir/consoleFunctionality/menuStuff.cpp.obj: C:/Users/sondr/IKT103G24V/Prosjekt/consoleFunctionality/menuStuff.cpp
+CMakeFiles/prosjekt.dir/consoleFunctionality/menuStuff.cpp.obj: CMakeFiles/prosjekt.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=C:\Users\sondr\IKT103G24V\Prosjekt\cmake-build-debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/prosjekt.dir/consoleFunctionality/menuStuff.cpp.obj"
+	C:\Users\sondr\AppData\Local\Programs\CLion\bin\mingw\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/prosjekt.dir/consoleFunctionality/menuStuff.cpp.obj -MF CMakeFiles\prosjekt.dir\consoleFunctionality\menuStuff.cpp.obj.d -o CMakeFiles\prosjekt.dir\consoleFunctionality\menuStuff.cpp.obj -c C:\Users\sondr\IKT103G24V\Prosjekt\consoleFunctionality\menuStuff.cpp
+
+CMakeFiles/prosjekt.dir/consoleFunctionality/menuStuff.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/prosjekt.dir/consoleFunctionality/menuStuff.cpp.i"
+	C:\Users\sondr\AppData\Local\Programs\CLion\bin\mingw\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\sondr\IKT103G24V\Prosjekt\consoleFunctionality\menuStuff.cpp > CMakeFiles\prosjekt.dir\consoleFunctionality\menuStuff.cpp.i
+
+CMakeFiles/prosjekt.dir/consoleFunctionality/menuStuff.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/prosjekt.dir/consoleFunctionality/menuStuff.cpp.s"
+	C:\Users\sondr\AppData\Local\Programs\CLion\bin\mingw\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\sondr\IKT103G24V\Prosjekt\consoleFunctionality\menuStuff.cpp -o CMakeFiles\prosjekt.dir\consoleFunctionality\menuStuff.cpp.s
+
+CMakeFiles/prosjekt.dir/consoleFunctionality/bookingStuff.cpp.obj: CMakeFiles/prosjekt.dir/flags.make
+CMakeFiles/prosjekt.dir/consoleFunctionality/bookingStuff.cpp.obj: CMakeFiles/prosjekt.dir/includes_CXX.rsp
+CMakeFiles/prosjekt.dir/consoleFunctionality/bookingStuff.cpp.obj: C:/Users/sondr/IKT103G24V/Prosjekt/consoleFunctionality/bookingStuff.cpp
+CMakeFiles/prosjekt.dir/consoleFunctionality/bookingStuff.cpp.obj: CMakeFiles/prosjekt.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=C:\Users\sondr\IKT103G24V\Prosjekt\cmake-build-debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/prosjekt.dir/consoleFunctionality/bookingStuff.cpp.obj"
+	C:\Users\sondr\AppData\Local\Programs\CLion\bin\mingw\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/prosjekt.dir/consoleFunctionality/bookingStuff.cpp.obj -MF CMakeFiles\prosjekt.dir\consoleFunctionality\bookingStuff.cpp.obj.d -o CMakeFiles\prosjekt.dir\consoleFunctionality\bookingStuff.cpp.obj -c C:\Users\sondr\IKT103G24V\Prosjekt\consoleFunctionality\bookingStuff.cpp
+
+CMakeFiles/prosjekt.dir/consoleFunctionality/bookingStuff.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/prosjekt.dir/consoleFunctionality/bookingStuff.cpp.i"
+	C:\Users\sondr\AppData\Local\Programs\CLion\bin\mingw\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\sondr\IKT103G24V\Prosjekt\consoleFunctionality\bookingStuff.cpp > CMakeFiles\prosjekt.dir\consoleFunctionality\bookingStuff.cpp.i
+
+CMakeFiles/prosjekt.dir/consoleFunctionality/bookingStuff.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/prosjekt.dir/consoleFunctionality/bookingStuff.cpp.s"
+	C:\Users\sondr\AppData\Local\Programs\CLion\bin\mingw\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\sondr\IKT103G24V\Prosjekt\consoleFunctionality\bookingStuff.cpp -o CMakeFiles\prosjekt.dir\consoleFunctionality\bookingStuff.cpp.s
+
+CMakeFiles/prosjekt.dir/consoleFunctionality/importExportStuff.cpp.obj: CMakeFiles/prosjekt.dir/flags.make
+CMakeFiles/prosjekt.dir/consoleFunctionality/importExportStuff.cpp.obj: CMakeFiles/prosjekt.dir/includes_CXX.rsp
+CMakeFiles/prosjekt.dir/consoleFunctionality/importExportStuff.cpp.obj: C:/Users/sondr/IKT103G24V/Prosjekt/consoleFunctionality/importExportStuff.cpp
+CMakeFiles/prosjekt.dir/consoleFunctionality/importExportStuff.cpp.obj: CMakeFiles/prosjekt.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=C:\Users\sondr\IKT103G24V\Prosjekt\cmake-build-debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object CMakeFiles/prosjekt.dir/consoleFunctionality/importExportStuff.cpp.obj"
+	C:\Users\sondr\AppData\Local\Programs\CLion\bin\mingw\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/prosjekt.dir/consoleFunctionality/importExportStuff.cpp.obj -MF CMakeFiles\prosjekt.dir\consoleFunctionality\importExportStuff.cpp.obj.d -o CMakeFiles\prosjekt.dir\consoleFunctionality\importExportStuff.cpp.obj -c C:\Users\sondr\IKT103G24V\Prosjekt\consoleFunctionality\importExportStuff.cpp
+
+CMakeFiles/prosjekt.dir/consoleFunctionality/importExportStuff.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/prosjekt.dir/consoleFunctionality/importExportStuff.cpp.i"
+	C:\Users\sondr\AppData\Local\Programs\CLion\bin\mingw\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\sondr\IKT103G24V\Prosjekt\consoleFunctionality\importExportStuff.cpp > CMakeFiles\prosjekt.dir\consoleFunctionality\importExportStuff.cpp.i
+
+CMakeFiles/prosjekt.dir/consoleFunctionality/importExportStuff.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/prosjekt.dir/consoleFunctionality/importExportStuff.cpp.s"
+	C:\Users\sondr\AppData\Local\Programs\CLion\bin\mingw\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\sondr\IKT103G24V\Prosjekt\consoleFunctionality\importExportStuff.cpp -o CMakeFiles\prosjekt.dir\consoleFunctionality\importExportStuff.cpp.s
+
 # Object files for target prosjekt
 prosjekt_OBJECTS = \
 "CMakeFiles/prosjekt.dir/main.cpp.obj" \
@@ -181,7 +226,10 @@ prosjekt_OBJECTS = \
 "CMakeFiles/prosjekt.dir/consoleFunctionality/helperFuncts.cpp.obj" \
 "CMakeFiles/prosjekt.dir/consoleFunctionality/carStuff.cpp.obj" \
 "CMakeFiles/prosjekt.dir/consoleFunctionality/customerStuff.cpp.obj" \
-"CMakeFiles/prosjekt.dir/consoleFunctionality/infoDisplayment.cpp.obj"
+"CMakeFiles/prosjekt.dir/consoleFunctionality/infoDisplayment.cpp.obj" \
+"CMakeFiles/prosjekt.dir/consoleFunctionality/menuStuff.cpp.obj" \
+"CMakeFiles/prosjekt.dir/consoleFunctionality/bookingStuff.cpp.obj" \
+"CMakeFiles/prosjekt.dir/consoleFunctionality/importExportStuff.cpp.obj"
 
 # External object files for target prosjekt
 prosjekt_EXTERNAL_OBJECTS =
@@ -193,6 +241,9 @@ prosjekt.exe: CMakeFiles/prosjekt.dir/consoleFunctionality/helperFuncts.cpp.obj
 prosjekt.exe: CMakeFiles/prosjekt.dir/consoleFunctionality/carStuff.cpp.obj
 prosjekt.exe: CMakeFiles/prosjekt.dir/consoleFunctionality/customerStuff.cpp.obj
 prosjekt.exe: CMakeFiles/prosjekt.dir/consoleFunctionality/infoDisplayment.cpp.obj
+prosjekt.exe: CMakeFiles/prosjekt.dir/consoleFunctionality/menuStuff.cpp.obj
+prosjekt.exe: CMakeFiles/prosjekt.dir/consoleFunctionality/bookingStuff.cpp.obj
+prosjekt.exe: CMakeFiles/prosjekt.dir/consoleFunctionality/importExportStuff.cpp.obj
 prosjekt.exe: CMakeFiles/prosjekt.dir/build.make
 prosjekt.exe: libsqlite3.a
 prosjekt.exe: libsqlitecpp.a
@@ -200,7 +251,7 @@ prosjekt.exe: libsqlite3.a
 prosjekt.exe: CMakeFiles/prosjekt.dir/linkLibs.rsp
 prosjekt.exe: CMakeFiles/prosjekt.dir/objects1.rsp
 prosjekt.exe: CMakeFiles/prosjekt.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir=C:\Users\sondr\IKT103G24V\Prosjekt\cmake-build-debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Linking CXX executable prosjekt.exe"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir=C:\Users\sondr\IKT103G24V\Prosjekt\cmake-build-debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Linking CXX executable prosjekt.exe"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles\prosjekt.dir\link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

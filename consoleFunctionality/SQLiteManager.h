@@ -9,6 +9,10 @@
 #include "SQLiteCpp/Database.h"
 
 
+//This will create the database if it does not exsits
+void createDB();
+
+
 //The magic butter that makes it so we don't need to inject the DB object through the functions.
 //Instead we can just dynamically call it globally using the 'getInstance' and 'getDatabase'
 class SQLiteManager {

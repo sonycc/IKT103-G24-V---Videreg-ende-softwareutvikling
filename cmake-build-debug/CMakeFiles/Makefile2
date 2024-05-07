@@ -84,7 +84,7 @@ clean: CMakeFiles/prosjekt.dir/clean
 CMakeFiles/sqlite3.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\sqlite3.dir\build.make CMakeFiles/sqlite3.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\sqlite3.dir\build.make CMakeFiles/sqlite3.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=C:\Users\sondr\IKT103G24V\Prosjekt\cmake-build-debug\CMakeFiles --progress-num=9,10 "Built target sqlite3"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=C:\Users\sondr\IKT103G24V\Prosjekt\cmake-build-debug\CMakeFiles --progress-num=12,13 "Built target sqlite3"
 .PHONY : CMakeFiles/sqlite3.dir/all
 
 # Build rule for subdir invocation for target.
@@ -110,7 +110,7 @@ CMakeFiles/sqlite3.dir/clean:
 CMakeFiles/sqlitecpp.dir/all: CMakeFiles/sqlite3.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\sqlitecpp.dir\build.make CMakeFiles/sqlitecpp.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\sqlitecpp.dir\build.make CMakeFiles/sqlitecpp.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=C:\Users\sondr\IKT103G24V\Prosjekt\cmake-build-debug\CMakeFiles --progress-num=11,12,13,14,15,16,17,18 "Built target sqlitecpp"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=C:\Users\sondr\IKT103G24V\Prosjekt\cmake-build-debug\CMakeFiles --progress-num=14,15,16,17,18,19,20,21 "Built target sqlitecpp"
 .PHONY : CMakeFiles/sqlitecpp.dir/all
 
 # Build rule for subdir invocation for target.
@@ -137,12 +137,12 @@ CMakeFiles/prosjekt.dir/all: CMakeFiles/sqlite3.dir/all
 CMakeFiles/prosjekt.dir/all: CMakeFiles/sqlitecpp.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\prosjekt.dir\build.make CMakeFiles/prosjekt.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\prosjekt.dir\build.make CMakeFiles/prosjekt.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=C:\Users\sondr\IKT103G24V\Prosjekt\cmake-build-debug\CMakeFiles --progress-num=1,2,3,4,5,6,7,8 "Built target prosjekt"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=C:\Users\sondr\IKT103G24V\Prosjekt\cmake-build-debug\CMakeFiles --progress-num=1,2,3,4,5,6,7,8,9,10,11 "Built target prosjekt"
 .PHONY : CMakeFiles/prosjekt.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/prosjekt.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start C:\Users\sondr\IKT103G24V\Prosjekt\cmake-build-debug\CMakeFiles 18
+	$(CMAKE_COMMAND) -E cmake_progress_start C:\Users\sondr\IKT103G24V\Prosjekt\cmake-build-debug\CMakeFiles 21
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 CMakeFiles/prosjekt.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start C:\Users\sondr\IKT103G24V\Prosjekt\cmake-build-debug\CMakeFiles 0
 .PHONY : CMakeFiles/prosjekt.dir/rule
