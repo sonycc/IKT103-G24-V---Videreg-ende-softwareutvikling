@@ -26,5 +26,20 @@ target_include_directories(sqlitecpp PUBLIC sqlitecpp/include)
 target_link_libraries(sqlitecpp sqlite3)
 
 # Program executable
-add_executable(prosjekt main.cpp)
+add_executable(prosjekt main.cpp
+        consoleFunctionality/debugs.cpp
+        consoleFunctionality/debugs.h
+        consoleFunctionality/SQLiteManager.cpp
+        consoleFunctionality/SQLiteManager.h
+        consoleFunctionality/helperFuncts.cpp
+        consoleFunctionality/helperFuncts.h
+        consoleFunctionality/SQLiteManager.cpp
+        consoleFunctionality/SQLiteManager.h
+        consoleFunctionality/helperFuncts.cpp
+        consoleFunctionality/carStuff.cpp
+        consoleFunctionality/carStuff.h
+        consoleFunctionality/customerStuff.cpp
+        consoleFunctionality/customerStuff.h
+        consoleFunctionality/infoDisplayment.cpp
+        consoleFunctionality/infoDisplayment.h)
 target_link_libraries(prosjekt sqlite3 sqlitecpp)
