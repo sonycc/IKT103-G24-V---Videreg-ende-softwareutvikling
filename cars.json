@@ -1,0 +1,92 @@
+[
+    {
+        "CarBrand": "a",
+        "CarModel": "a",
+        "CarType": "a",
+        "FuelType": "a",
+        "KM": "1.0",
+        "RegNr": null,
+        "VIN": "1"
+    },
+    {
+        "CarBrand": "b",
+        "CarModel": "b",
+        "CarType": "b",
+        "FuelType": "b",
+        "KM": "2.0",
+        "RegNr": null,
+        "VIN": "2"
+    },
+    {
+        "CarBrand": "c",
+        "CarModel": "c",
+        "CarType": "c",
+        "FuelType": "c",
+        "KM": "3.0",
+        "RegNr": null,
+        "VIN": "3"
+    },
+    {
+        "CarBrand": "d",
+        "CarModel": "d",
+        "CarType": "d",
+        "FuelType": "d",
+        "KM": "4.0",
+        "RegNr": null,
+        "VIN": "4"
+    },
+    {
+        "CarBrand": "e",
+        "CarModel": "e",
+        "CarType": "e",
+        "FuelType": "e",
+        "KM": "5.0",
+        "RegNr": null,
+        "VIN": "5"
+    },
+    {
+        "CarBrand": "f",
+        "CarModel": "f",
+        "CarType": "f",
+        "FuelType": "f",
+        "KM": "6.0",
+        "RegNr": null,
+        "VIN": "6"
+    },
+    {
+        "CarBrand": "g",
+        "CarModel": "g",
+        "CarType": "g",
+        "FuelType": "g",
+        "KM": "7.0",
+        "RegNr": null,
+        "VIN": "7"
+    },
+    {
+        "CarBrand": "h",
+        "CarModel": "h",
+        "CarType": "h",
+        "FuelType": "h",
+        "KM": "8.0",
+        "RegNr": null,
+        "VIN": "8"
+    },
+    {
+        "CarBrand": "i",
+        "CarModel": "i",
+        "CarType": "i",
+        "FuelType": "i",
+        "KM": "9.0",
+        "RegNr": null,
+        "VIN": "9"
+    },
+    {
+        "CarBrand": "toyota",
+        "CarModel": "Auris",
+        "CarType": "sedan",
+        "FuelType": "bensin",
+        "KM": "90000.0",
+        "RegNr": "",
+        "VIN": "sdfgfdsdfrtgfr"
+    }
+]

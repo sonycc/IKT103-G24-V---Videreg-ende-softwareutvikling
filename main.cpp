@@ -12,11 +12,19 @@
 #include "consoleFunctionality/importExportStuff.h"
 #include "consoleFunctionality/menuStuff.h"
 
+#include "json.hpp"
+
+using json = nlohmann::json;
+
 
 using namespace std;
 
 int main() {
+    importFromFile();
     cout << "Hello, World!" << endl;
+
+    return 0;
+
     int choice;
     do{
         choice = mainMenu();

@@ -7,8 +7,9 @@
 
 void createRandomData();
 
+void exportToFile();
+
 void importFromFile();
 
-void exportToFile();
 
 #endif //PROSJEKT_IMPORTEXPORTSTUFF_H

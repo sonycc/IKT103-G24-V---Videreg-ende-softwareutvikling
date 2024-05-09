@@ -1,0 +1,92 @@
+[
+    {
+        "Age": "20",
+        "ClassA": "n",
+        "ClassB": "y",
+        "ClassC": "y",
+        "ClassD": "y",
+        "CustomerNr": "1",
+        "Name": "arne"
+    },
+    {
+        "Age": "26",
+        "ClassA": "y",
+        "ClassB": "y",
+        "ClassC": "n",
+        "ClassD": "n",
+        "CustomerNr": "2",
+        "Name": "sondre"
+    },
+    {
+        "Age": "21",
+        "ClassA": "y",
+        "ClassB": "n",
+        "ClassC": "y",
+        "ClassD": "n",
+        "CustomerNr": "3",
+        "Name": "knut"
+    },
+    {
+        "Age": "40",
+        "ClassA": "y",
+        "ClassB": "y",
+        "ClassC": "y",
+        "ClassD": "y",
+        "CustomerNr": "4",
+        "Name": "rune"
+    },
+    {
+        "Age": "32",
+        "ClassA": "y",
+        "ClassB": "n",
+        "ClassC": "n",
+        "ClassD": "y",
+        "CustomerNr": "5",
+        "Name": "stig"
+    },
+    {
+        "Age": "29",
+        "ClassA": "y",
+        "ClassB": "y",
+        "ClassC": "y",
+        "ClassD": "y",
+        "CustomerNr": "6",
+        "Name": "eivind"
+    },
+    {
+        "Age": "32",
+        "ClassA": "y",
+        "ClassB": "n",
+        "ClassC": "n",
+        "ClassD": "n",
+        "CustomerNr": "7",
+        "Name": "truls"
+    },
+    {
+        "Age": "23",
+        "ClassA": "y",
+        "ClassB": "y",
+        "ClassC": "y",
+        "ClassD": "y",
+        "CustomerNr": "8",
+        "Name": "jon"
+    },
+    {
+        "Age": "34",
+        "ClassA": "y",
+        "ClassB": "y",
+        "ClassC": "n",
+        "ClassD": "n",
+        "CustomerNr": "9",
+        "Name": "per"
+    },
+    {
+        "Age": "69",
+        "ClassA": "ja",
+        "ClassB": "nei",
+        "ClassC": "n",
+        "ClassD": "n",
+        "CustomerNr": "10",
+        "Name": "knut"
+    }
+]

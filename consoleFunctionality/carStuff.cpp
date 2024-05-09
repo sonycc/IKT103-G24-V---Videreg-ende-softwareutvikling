@@ -10,6 +10,31 @@
 
 using namespace std;
 
+//car Class
+Car::Car(std::string vin, std::string brand, std::string model, std::string type, std::string fuel, int km, std::string regNr)
+        : Vin(vin), CarBrand(brand), CarModel(model), CarType(type), FuelType(fuel), KM(km), RegNr(regNr) {}
+
+std::string Car::getVin() const { return Vin; }
+std::string Car::getCarBrand() const { return CarBrand; }
+std::string Car::getCarModel() const { return CarModel; }
+std::string Car::getCarType() const { return CarType; }
+std::string Car::getFuelType() const { return FuelType; }
+int Car::getKM() const { return KM; }
+std::string Car::getRegNr() const { return RegNr; }
+
+void Car::setKM(int km) { KM = km; }
+
+void Car::printAttributes() const {
+    std::cout << "Vin: " << Vin << std::endl;
+    std::cout << "Car Brand: " << CarBrand << std::endl;
+    std::cout << "Car Model: " << CarModel << std::endl;
+    std::cout << "Car Type: " << CarType << std::endl;
+    std::cout << "Fuel Type: " << FuelType << std::endl;
+    std::cout << "KM: " << KM << std::endl;
+    std::cout << "Registration Number: " << RegNr << std::endl;
+}
+
+
 
 //Car stuff
 void addCars() {
