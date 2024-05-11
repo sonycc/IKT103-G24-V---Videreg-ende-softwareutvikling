@@ -61,6 +61,20 @@ void writeToJsonFile(const json& jsonData, const string& filename) {
     }
 }
 
+json readFromJsonFile(const string& filename) {
+    ifstream file(filename);
+    json jsonData;
+
+    if (file.is_open()) {
+        file >> jsonData;
+        file.close();
+    } else {
+        cerr << "Could not open file " << filename << " for reading.\n";
+    }
+
+    return jsonData;
+}
+
 
 void exportToFile() {
     const string RentalCompany = "C:\\Users\\sondr\\IKT103G24V\\prosjekt\\RentalCompany_DB.sqlite";
@@ -69,9 +83,19 @@ void exportToFile() {
     json customers = queryToJson(RentalCompany, "SELECT * FROM Customers");
     json rentals = queryToJson(RentalCompany, "SELECT * FROM Rentals");
 
-    writeToJsonFile(cars, "cars.json");
-    writeToJsonFile(customers, "customers.json");
-    writeToJsonFile(rentals, "rentals.json");
+    json combinedData;
+    combinedData["cars"] = cars;
+    combinedData["customers"] = customers;
+    combinedData["rentals"] = rentals;
+
+    cout << "Please give the export file a name (no file extension): " << endl;
+
+    string filename;
+    getline(cin, filename);
+    filename = filename + ".json";
+
+    writeToJsonFile(combinedData, filename);
+
 
 
     cout << "Data exported successfully to JSON files." << endl;
@@ -85,16 +109,16 @@ void importCarFromFile() {
     const string& jsonFile = "cars.json";
 
 
-    ifstream file(jsonFile);
-    if (!file.is_open()) {
-        cerr << "Failed to open JSON file." << endl;
-        return;
-    }
+    cout << "Please give the export file a name (no file extension): " << endl;
 
-    // Read JSON content from file
-    json jsonData;
-    file >> jsonData;
-    file.close();
+    string filename;
+    getline(cin, filename);
+    filename = filename + ".json";
+
+    json jsonData = readFromJsonFile(filename);
+
+
+
 
     try {
         // Open SQLite database

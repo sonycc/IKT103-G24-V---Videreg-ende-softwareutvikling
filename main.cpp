@@ -20,7 +20,8 @@ using json = nlohmann::json;
 using namespace std;
 
 int main() {
-    importFromFile();
+    exportToFile();
+    //importFromFile();
     cout << "Hello, World!" << endl;
 
     return 0;

@@ -52,11 +52,11 @@
 			[
 				{
 					"backtrace" : 2,
-					"path" : "C:/Users/sondr/IKT103G24V/prosjekt/sqlite3"
+					"path" : "C:/Users/sondr/IKT103G24V/Prosjekt/sqlite3"
 				},
 				{
 					"backtrace" : 2,
-					"path" : "C:/Users/sondr/IKT103G24V/prosjekt/sqlitecpp/include"
+					"path" : "C:/Users/sondr/IKT103G24V/Prosjekt/sqlitecpp/include"
 				}
 			],
 			"language" : "CXX",
