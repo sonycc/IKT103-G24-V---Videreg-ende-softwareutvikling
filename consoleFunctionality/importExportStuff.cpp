@@ -188,7 +188,6 @@ void importCostumersFromFile() {
         // Bind parameters and execute insert statements
         for (auto& costumer : jsonData) {
             SQLite::Statement query(db, "INSERT INTO Customers (id, name, contact_number, email) VALUES (?, ?, ?, ?)");
-
             query.bind(1, costumer["id"].get<int>());
             query.bind(2, costumer["name"].get<string>());
             query.bind(3, costumer["contact_number"].get<string>());
