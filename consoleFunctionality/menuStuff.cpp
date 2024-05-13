@@ -79,7 +79,7 @@ int statisticsMenu(){
 
 int importExportMenu(){
     int choice;
-    cout << "1. Import to file" << endl;
+    cout << "1. Import from file" << endl;
     cout << "2. Export to file" << endl;
     cout << "3. Exit" << endl;
     cout << "Enter your choice: ";
@@ -101,7 +101,7 @@ void carMenuSwitch(int choice){
         case 3:
             removeCars();
             break;
-        case 7:
+        case 4:
             cout << "Exiting program." << endl;
             break;
         default:
@@ -181,8 +181,7 @@ void importExportMenuSwitch(int choice){
         case 2:
             exportToFile();
             break;
-
-        case 7:
+        case 3:
             cout << "Exiting program." << endl;
             break;
         default:

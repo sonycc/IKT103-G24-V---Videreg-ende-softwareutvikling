@@ -79,6 +79,7 @@ int searchCustomer() {
         // Bind the values to the parameters
         query.bind(1, searchQuery);
 
+        nextCustomer:
         if (!query.executeStep()) {
             cout << "No Customer found" << endl;
             // Row(s) found
@@ -109,7 +110,8 @@ int searchCustomer() {
                     getline(cin, queryAnswer);
 
                     if (queryAnswer == "Yes" or queryAnswer == "yes" or queryAnswer == "Y" or queryAnswer == "y"){
-                        continue;
+                        //hate goto but why not.
+                        goto nextCustomer;
                     }else if(queryAnswer == "No" or queryAnswer == "no" or queryAnswer == "N" or queryAnswer == "n"){
                         return 0;
                     } else{

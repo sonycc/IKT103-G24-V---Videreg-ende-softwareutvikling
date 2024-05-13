@@ -107,6 +107,8 @@ void unassignCarFromCustomer(){
 
 
     do {
+
+        //could have been offloaded to menu.h
         do {
             cout << "Do you want to Search on?" << endl;
             cout << "1. RentalID" << endl;
@@ -116,7 +118,6 @@ void unassignCarFromCustomer(){
             cin >> searchCriteriaSwitch;
             cin.ignore();
 
-            //Check that the VIN is valid
             if (searchCriteriaSwitch == 4) {
                 cout << "Exiting the un-booking wizard..." << endl;
                 return;
@@ -163,12 +164,12 @@ void unassignCarFromCustomer(){
 
         while (query.executeStep() and !searcSuccsess) {
             cout
-                    << "RentalID: " << query.getColumn(0).getInt()
-                    << ", Car: " << query.getColumn(1).getText()
-                    << ", Customer: " << query.getColumn(2).getText()
-                    << ", StartDate: " << query.getColumn(3).getText()
-                    << ", StopDate: " << query.getColumn(4).getText()
-                    << endl;
+                << "RentalID: "     << query.getColumn(0).getInt()
+                << ", Car: "        << query.getColumn(1).getText()
+                << ", Customer: "   << query.getColumn(2).getText()
+                << ", StartDate: "  << query.getColumn(3).getText()
+                << ", StopDate: "   << query.getColumn(4).getText()
+            << endl;
 
             cout << "is this correct? (Y/N)" << endl;
             getline(cin, queryAnswer);

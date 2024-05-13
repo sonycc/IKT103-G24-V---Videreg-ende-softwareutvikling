@@ -171,22 +171,23 @@ void editCars() {
 
     cout << "KM on the car: " << endl;
     cin >> KM;
+    cin.ignore();
 
     cout << "Please enter the RegNr: " << endl;
     getline(cin, RegNR);
 
-    cin.ignore();
 
 
-    SQLite::Statement query(SQLiteManager::getInstance().getDatabase(), "UPDATE Cars SET CarBrand = ?, CarModel = ?, CarType = ?, FuelType = ?, KM = ? WHERE VIN = ?");
+    SQLite::Statement query(SQLiteManager::getInstance().getDatabase(), "UPDATE Cars SET CarBrand = ?, CarModel = ?, CarType = ?, FuelType = ?, KM = ?, RegNr = ? WHERE VIN = ?");
 
     // Bind the values to the parameters
-    query.bind(6, VIN);
+    query.bind(7, VIN);
     query.bind(1, CarBrand);
     query.bind(2, CarModel);
     query.bind(3, CarType);
     query.bind(4, FuelType);
     query.bind(5, KM);
+    query.bind(6, RegNR);
 
     query.executeStep();
 }
@@ -217,10 +218,10 @@ void removeCars() {
                 cout << "Exiting the Vehicle registration wizard" << endl;
                 return;
             }
-            if(VIN.size() != 17){
+            if(VIN.size() == 17){
                 VINCheck = true;
             }else{
-                cout << "VIN lenght now valid" << endl;
+                cout << "VIN lenght not valid" << endl;
             }
         } while (!VINCheck);
 
@@ -236,6 +237,8 @@ void removeCars() {
             // Row(s) found
             // You can fetch the data here if needed
         }else{
+            cout << "Found vehicle with VIN: " << VIN << endl;
+            cout << "proceeding with deletion." << endl;
             VINFound = true;
         }
     } while (!VINFound);
@@ -245,10 +248,10 @@ void removeCars() {
 
     // Prepare the INSERT query with bind parameters
     SQLite::Statement query(SQLiteManager::getInstance().getDatabase(), "DELETE FROM Cars WHERE VIN = ?");
-
     // Bind the values to the parameters
     query.bind(1, VIN);
 
-
     query.executeStep();
+    cout << "Vehicle deleted." << endl;
+
 }

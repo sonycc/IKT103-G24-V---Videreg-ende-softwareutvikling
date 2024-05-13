@@ -85,10 +85,8 @@ void editCustomer() {
                 cout << "Exiting the customers wizard" << endl;
                 return;
             }
-            if(CustomerNr.size() != 17){
+            else{
                 CustomerNrCheck = true;
-            }else{
-                cout << "Customer nr lenght now valid" << endl;
             }
         } while (!CustomerNrCheck);
 
@@ -101,8 +99,7 @@ void editCustomer() {
         if (!query.executeStep()) {
             cout << "No Customer with that Nr in database" << endl;
             CustomerNrCheck = false;
-            // Row(s) found
-            // You can fetch the data here if needed
+
         }else{
             CustomerNrFound = true;
         }
@@ -118,21 +115,21 @@ void editCustomer() {
     cin >> Age;
     cin.ignore();
 
-    cout << "Please enter the car type: " << endl;
+    cout << "Please state customers Class A certificate status: " << endl;
     getline(cin, ClassA);
 
-    cout << "Please enter the fuel type: " << endl;
+    cout << "Please state customers Class B certificate status: " << endl;
     getline(cin, ClassB);
 
-    cout << "Please enter the fuel type: " << endl;
+    cout << "Please state customers Class C certificate status: " << endl;
     getline(cin, ClassC);
 
-    cout << "Please enter the fuel type: " << endl;
+    cout << "Please state customers Class D certificate status: " << endl;
     getline(cin, ClassD);
 
 
     // Prepare the INSERT query with bind parameters
-    SQLite::Statement query(SQLiteManager::getInstance().getDatabase(), "UPDATE Customers SET Name = ?, Age = ?, ClassA = ?, ClassB = ?, ClassC = ?, ClassD = ?, WHERE CustomerNr = ?");
+    SQLite::Statement query(SQLiteManager::getInstance().getDatabase(), "UPDATE Customers SET Name = ?, Age = ?, ClassA = ?, ClassB = ?, ClassC = ?, ClassD = ? WHERE CustomerNr = ?");
 
     // Bind the values to the parameters
     query.bind(7, CustomerNr);
@@ -142,8 +139,6 @@ void editCustomer() {
     query.bind(4, ClassB);
     query.bind(5, ClassC);
     query.bind(6, ClassD);
-
-
 
 
     query.executeStep();
@@ -178,29 +173,24 @@ void removeCustomer() {
                 cout << "Exiting the customer registration wizard" << endl;
                 return;
             }
-            if(CustomerNr.size() != 17){
+            else{
                 CustomerNrCheck = true;
-            }else{
-                cout << "Customer nr lenght now valid" << endl;
             }
         } while (!CustomerNrCheck);
 
 
-        SQLite::Statement query(SQLiteManager::getInstance().getDatabase(), "SELECT * FROM Cars where CustomerNr = ?");
+        SQLite::Statement query(SQLiteManager::getInstance().getDatabase(), "SELECT * FROM Customers where CustomerNr = ?");
 
         // Bind the values to the parameters
         query.bind(1, CustomerNr);
 
         if (!query.executeStep()) {
-            cout << "No Vehicle with that VIN in database" << endl;
-            CustomerNrCheck = false;
-            // Row(s) found
-            // You can fetch the data here if needed
+            cout << "No Customer with that CustomerNr in database" << endl;
         }else{
+            cout << "Customer with CustomerNr: " << CustomerNr << " found! Proceeding with deletion" << endl;
             CustomerNrFound = true;
         }
     } while (CustomerNrFound);
-
 
 
 
@@ -210,6 +200,7 @@ void removeCustomer() {
     // Bind the values to the parameters
     query.bind(1, CustomerNr);
 
-
     query.executeStep();
+
+    cout << "Customer Deleted" << endl;
 }
