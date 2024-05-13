@@ -11,7 +11,7 @@ void createDB();
 
 
 
-SQLiteManager::SQLiteManager() : db(R"(C:\Users\sondr\IKT103G24V\prosjekt\RentalCompany_DB.sqlite)", SQLite::OPEN_READWRITE | SQLite::OPEN_CREATE) {
+SQLiteManager::SQLiteManager() : db(R"(RentalCompany_DB.sqlite)", SQLite::OPEN_READWRITE | SQLite::OPEN_CREATE) {
     // It is possible to initialize the DB here.
     // can do the same as createDB(); might move it in here.
 }

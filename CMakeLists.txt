@@ -50,3 +50,6 @@ add_executable(prosjekt main.cpp
         consoleFunctionality/importExportStuff.h
 )
 target_link_libraries(prosjekt sqlite3 sqlitecpp)
+
+
+configure_file(${CMAKE_CURRENT_SOURCE_DIR}/RentalCompany_DB.sqlite ${CMAKE_CURRENT_BINARY_DIR}/RentalCompany_DB.sqlite COPYONLY)
