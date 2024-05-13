@@ -140,8 +140,12 @@ void unassignCarFromCustomer(){
 
 
 
+        if(searchCriteria == "Car"){
+            queryString = "SELECT * FROM Rentals WHERE " + searchCriteria + "like ?";
+        }else{
+            queryString = "SELECT * FROM Rentals WHERE " + searchCriteria + "= ?";
+        }
 
-        queryString = "SELECT * FROM Rentals WHERE " + searchCriteria + "like ?";
         // Prepare the INSERT query with bind parameters
         SQLite::Statement query(SQLiteManager::getInstance().getDatabase(), queryString);
 
@@ -176,6 +180,8 @@ void unassignCarFromCustomer(){
 
             if (queryAnswer == "Yes" or queryAnswer == "yes" or queryAnswer == "Y" or queryAnswer == "y") {
                 searcSuccsess = true;
+                rentalID = query.getColumn(0).getInt();
+
             } else if (queryAnswer == "No" or queryAnswer == "no" or queryAnswer == "N" or queryAnswer == "n") {
                 cout << "Try again? (Y/N)" << endl;
                 getline(cin, queryAnswer);
@@ -195,6 +201,19 @@ void unassignCarFromCustomer(){
                 cout << "Unknown command, please try again" << endl;
                 checker = false;
             }
+        }
+        else{
+            cout << "Ending the rental period" << endl;
+            queryString = "UPDATE Rentals SET STOP = ? WHERE RentalID = ?;";
+
+            SQLite::Statement query(SQLiteManager::getInstance().getDatabase(), queryString);
+            query.bind(1, getDate());
+            query.bind(2, rentalID);
+
+            query.executeStep();
+
+
+
         }
     } while (checker);
 }

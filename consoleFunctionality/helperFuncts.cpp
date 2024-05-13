@@ -69,7 +69,6 @@ int searchCustomer() {
         cout << "please enter what to search for:" << endl;
         getline(cin, searchQuery);
 
-
         string queryString = "SELECT * FROM Customers where " + searchCriteria + " like ?";
 
 
