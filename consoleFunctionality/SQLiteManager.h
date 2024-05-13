@@ -27,7 +27,7 @@ private:
     SQLiteManager();
     ~SQLiteManager();
 
-    // Disallow copy and assignment
+    // Kill duplicates so that we only have one object
     SQLiteManager(SQLiteManager const&) = delete;
     void operator=(SQLiteManager const&) = delete;
 };

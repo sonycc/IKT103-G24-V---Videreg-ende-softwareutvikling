@@ -20,6 +20,7 @@ SQLiteManager::~SQLiteManager() {
     // This is mostly a place holder if we needed to do cleanupp procedures once we close the connection.
 }
 
+
 SQLiteManager& SQLiteManager::getInstance() {
     static SQLiteManager instance;
     return instance;
