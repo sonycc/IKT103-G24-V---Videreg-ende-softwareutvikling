@@ -27,27 +27,33 @@ target_link_libraries(sqlitecpp sqlite3)
 
 # Program executable
 add_executable(prosjekt main.cpp
-        consoleFunctionality/debugs.cpp
-        consoleFunctionality/debugs.h
+        consoleFunctionality/Helpers/debugs.cpp
+        consoleFunctionality/Helpers/debugs.h
         consoleFunctionality/SQLiteManager.cpp
         consoleFunctionality/SQLiteManager.h
-        consoleFunctionality/helperFuncts.cpp
-        consoleFunctionality/helperFuncts.h
+        consoleFunctionality/Helpers/helperFuncts.cpp
+        consoleFunctionality/Helpers/helperFuncts.h
         consoleFunctionality/SQLiteManager.cpp
         consoleFunctionality/SQLiteManager.h
-        consoleFunctionality/helperFuncts.cpp
-        consoleFunctionality/carStuff.cpp
-        consoleFunctionality/carStuff.h
-        consoleFunctionality/customerStuff.cpp
-        consoleFunctionality/customerStuff.h
-        consoleFunctionality/infoDisplayment.cpp
-        consoleFunctionality/infoDisplayment.h
+        consoleFunctionality/Helpers/helperFuncts.cpp
+        consoleFunctionality/Objects/carStuff.cpp
+        consoleFunctionality/Objects/carStuff.h
+        consoleFunctionality/Objects/customerStuff.cpp
+        consoleFunctionality/Objects/customerStuff.h
+        consoleFunctionality/Helpers/infoDisplayment.cpp
+        consoleFunctionality/Helpers/infoDisplayment.h
         consoleFunctionality/menuStuff.cpp
         consoleFunctionality/menuStuff.h
-        consoleFunctionality/bookingStuff.cpp
-        consoleFunctionality/bookingStuff.h
-        consoleFunctionality/importExportStuff.cpp
-        consoleFunctionality/importExportStuff.h
+        consoleFunctionality/Objects/bookingStuff.cpp
+        consoleFunctionality/Objects/bookingStuff.h
+        consoleFunctionality/Helpers/importExportStuff.cpp
+        consoleFunctionality/Helpers/importExportStuff.h
+        consoleFunctionality/Services/carService.cpp
+        consoleFunctionality/Services/carService.h
+        consoleFunctionality/Services/customerService.cpp
+        consoleFunctionality/Services/customerService.h
+        consoleFunctionality/Services/bookingService.cpp
+        consoleFunctionality/Services/bookingService.h
 )
 target_link_libraries(prosjekt sqlite3 sqlitecpp)
 

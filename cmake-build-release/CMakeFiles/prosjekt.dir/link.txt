@@ -1,3 +1,0 @@
-C:\Users\sondr\AppData\Local\Programs\CLion\bin\cmake\win\x64\bin\cmake.exe -E rm -f CMakeFiles\prosjekt.dir/objects.a
-C:\Users\sondr\AppData\Local\Programs\CLion\bin\mingw\bin\ar.exe qc CMakeFiles\prosjekt.dir/objects.a @CMakeFiles\prosjekt.dir\objects1.rsp
-C:\Users\sondr\AppData\Local\Programs\CLion\bin\mingw\bin\g++.exe -O3 -DNDEBUG -Wl,--whole-archive CMakeFiles\prosjekt.dir/objects.a -Wl,--no-whole-archive -o prosjekt.exe -Wl,--out-implib,libprosjekt.dll.a -Wl,--major-image-version,0,--minor-image-version,0 @CMakeFiles\prosjekt.dir\linkLibs.rsp

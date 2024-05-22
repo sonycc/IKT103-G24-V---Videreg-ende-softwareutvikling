@@ -4,11 +4,15 @@
 
 #include <iostream>
 #include "menuStuff.h"
-#include "carStuff.h"
-#include "customerStuff.h"
-#include "bookingStuff.h"
-#include "infoDisplayment.h"
-#include "importExportStuff.h"
+#include "Objects/carStuff.h"
+#include "Objects/customerStuff.h"
+#include "Objects/bookingStuff.h"
+#include "Helpers/infoDisplayment.h"
+#include "Helpers/importExportStuff.h"
+#include "Services/carService.h"
+#include "Services/customerService.h"
+#include "Services/bookingService.h"
+
 
 using namespace std;
 
@@ -91,15 +95,28 @@ int importExportMenu(){
 
 //takes the menu int and start the correct funciton
 void carMenuSwitch(int choice){
+    Car car;
     switch (choice) {
         case 1:
-            addCars();
+            car = CarService::addCarWizard();
+            if (car.getVIN() == "exit"){
+                break;
+            }
+            CarService::addCarToDB(car);
             break;
         case 2:
-            editCars();
+            car = CarService::editCarWizard();
+            if (car.getVIN() == "exit"){
+                break;
+            }
+            CarService::editCarInDB(car);
             break;
         case 3:
-            removeCars();
+            car = CarService::removeCarWizard();
+            if (car.getVIN() == "exit"){
+                break;
+            }
+            CarService::removeCarFromDB(car);
             break;
         case 4:
             cout << "Exiting program." << endl;
@@ -111,15 +128,28 @@ void carMenuSwitch(int choice){
 
 //takes the menu int and start the correct funciton
 void customerMenuSwitch(int choice){
+    Customer customer;
     switch (choice) {
         case 1:
-            addCustomer();
+            customer = CustomerService::addCustomerWizard();
+            if (customer.getName() == "exit"){
+                break;
+            }
+            CustomerService::addCustomerToDB(customer);
             break;
         case 2:
-            editCustomer();
+            customer = CustomerService::editCustomerWizard();
+            if (customer.getName() == "exit"){
+                break;
+            }
+            CustomerService::editCustomerInDB(customer);
             break;
         case 3:
-            removeCustomer();
+            customer = CustomerService::removeCustomerWizard();
+            if (customer.getName() == "exit"){
+                break;
+            }
+            CustomerService::removeCustomerFromDB(customer);
             break;
         case 4:
             cout << "Exiting program." << endl;
