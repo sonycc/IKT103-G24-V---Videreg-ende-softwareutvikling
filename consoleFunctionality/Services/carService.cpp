@@ -120,6 +120,7 @@ Car CarService::editCarWizard() {
             // display the data?
             // -not needed as VIN is UID and there can't be more than 1.
         }else{
+            cout << "Vehicle with VIN found!" << endl;
             VINFound = true;
         }
     } while (!VINFound);
@@ -150,23 +151,6 @@ Car CarService::editCarWizard() {
     cout << "Please enter the reg nr: " << endl;
     getline(cin, tempString);
     car.setRegNr(tempString);
-
-
-    SQLite::Statement query(SQLiteManager::getInstance().getDatabase(), "SELECT * FROM Cars where VIN = ?");
-
-    // Bind the values to the parameters
-    query.bind(1, car.getVIN());
-
-    if (!query.executeStep()) {
-        cout << "No Vehicle with that VIN in database" << endl;
-        VINCheck = false;
-        // Row(s) found
-        // You can fetch the data here if needed
-    }else{
-        cout << "Found vehicle with VIN: " << tempString << endl;
-        cout << "proceeding with deletion." << endl;
-        VINFound = true;
-    }
 
     return car;
 }
@@ -290,8 +274,9 @@ void CarService::removeCarFromDB(Car car) {
         car.setRegNr(query.getColumn(6).getText());
 
         carlist.push_back(car);
+
     }
-    return list<Car>();
+    return carlist;
 }
 
 //TODO if we get a smart way to only pick cars that are not in use right now. This will be more of a IKT105 task than a IKT103
