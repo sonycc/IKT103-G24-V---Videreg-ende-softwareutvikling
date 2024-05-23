@@ -103,17 +103,18 @@ Car CarService::editCarWizard() {
             }else{
                 VINCheck = true;
                 cout << "tempString lenght valid" << endl;
+                car.setVIN(tempString);
             }
         } while (!VINCheck);
 
+        SQLite::Statement query(SQLiteManager::getInstance().getDatabase(), "SELECT * FROM Cars where VIN = ?");
 
-        SQLite::Statement query(SQLiteManager::getInstance().getDatabase(), "SELECT * FROM Cars where tempString = ?");
 
         // Bind the values to the parameters
         query.bind(1, car.getVIN());
 
         if (!query.executeStep()) {
-            cout << "No Vehicle with that tempString in database" << endl;
+            cout << "No Vehicle with that VIN in database" << endl;
             VINCheck = false;
             // Row(s) found?
             // display the data?

@@ -12,6 +12,44 @@
 
 using namespace std;
 
+Booking::Booking(int rentalID,
+                 string car,
+                 int customer,
+                 string startDate,
+                 string stopDate)
+                :
+                RentalID(rentalID),
+                Car(),
+                Customer(),
+                StartDate(),
+                StopDate(){}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 //booking stuff
 void assignCarToCustomer() {

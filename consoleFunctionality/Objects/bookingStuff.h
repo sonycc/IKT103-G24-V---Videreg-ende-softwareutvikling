@@ -5,6 +5,45 @@
 #ifndef PROSJEKT_BOOKINGSTUFF_H
 #define PROSJEKT_BOOKINGSTUFF_H
 
+
+using namespace std;
+
+class Booking{
+private:
+    int RentalID;
+    string Car;
+    int Customer;
+    string StartDate;
+    string StopDate;
+
+
+public:
+    Booking(
+        int RentalID = -1,
+        string Car = "",
+        int Customer = -1,
+        string StartDate = "",
+        string StopDate = ""
+        );
+
+    //getters
+    int getRentalID() const;
+    string getCar() const;
+    int getCustomer() const;
+    string getStartDate() const;
+    string getStopDate() const;
+
+    //setters
+    void setRentalID(int rentalID = -1);
+    void setCar(string car = "");
+    void setCustomer(int customer = -1);
+    void setStartDate(string startDate = "");
+    void setStopDate(string stopDate = "");
+
+};
+
+
+
 void assignCarToCustomer();
 void unassignCarFromCustomer();
 
