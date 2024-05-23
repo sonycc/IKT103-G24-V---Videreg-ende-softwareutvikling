@@ -228,7 +228,7 @@ void CarService::addCarToDB(Car car) {
 }
 void CarService::editCarInDB(Car car) {
 
-    SQLite::Statement query(SQLiteManager::getInstance().getDatabase(), "UPDATE Cars SET CarBrand = ?, CarModel = ?, CarType = ?, FuelType = ?, KM = ?, RegNr = ? WHERE tempString = ?");
+    SQLite::Statement query(SQLiteManager::getInstance().getDatabase(), "UPDATE Cars SET CarBrand = ?, CarModel = ?, CarType = ?, FuelType = ?, KM = ?, RegNr = ? WHERE VIN = ?");
 
     // Bind the values to the parameters
     query.bind(7, car.getVIN());
@@ -246,7 +246,7 @@ void CarService::editCarInDB(Car car) {
 void CarService::removeCarFromDB(Car car) {
 
     // Prepare the INSERT query with bind parameters
-    SQLite::Statement query(SQLiteManager::getInstance().getDatabase(), "DELETE FROM Cars WHERE tempString = ?");
+    SQLite::Statement query(SQLiteManager::getInstance().getDatabase(), "DELETE FROM Cars WHERE VIN = ?");
     // Bind the values to the parameters
     query.bind(1, car.getVIN());
 
