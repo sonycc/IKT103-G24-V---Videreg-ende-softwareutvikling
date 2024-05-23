@@ -19,11 +19,11 @@ private:
 
 public:
     Booking(
-        int RentalID = -1,
-        string Car = "",
-        int Customer = -1,
-        string StartDate = "",
-        string StopDate = ""
+        int rentalID = -1,
+        string car = "",
+        int customer = -1,
+        string startDate = "",
+        string stopDate = ""
         );
 
     //getters

@@ -25,30 +25,48 @@ Booking::Booking(int rentalID,
                 StopDate(){}
 
 
+                //Getters
+int Booking::getRentalID() const {
+    return RentalID;
+}
+
+string Booking::getCar() const {
+    return Car;
+}
+
+int Booking::getCustomer() const {
+    return Customer;
+}
+
+string Booking::getStartDate() const {
+    return StartDate);
+}
+
+string Booking::getStopDate() const {
+    return StopDate;
+}
 
 
+//Setters
+void Booking::setRentalID(int rentalID) {
+    RentalID = rentalID;
+}
 
+void Booking::setCar(string car) {
+    Car = car;
+}
 
+void Booking::setCustomer(int customer) {
+    Customer = customer;
+}
 
+void Booking::setStartDate(string startDate) {
+    StartDate = startDate;
+}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+void Booking::setStopDate(string stopDate) {
+    StopDate = stopDate;
+}
 
 
 //booking stuff
