@@ -11,12 +11,16 @@
 #include "../Objects/customerStuff.h"
 
 
-class bookingService {
+class BookingService {
 private:
 
 public:
-    static Booking assignCarToCustomer();
+    static Booking assignCarToBooking();
+    static Booking assignCustomerToBooking(Booking booking);
+
     static Booking unassignCarFromCustomer();
+
+    static void sendBookingToSystem(Booking booking);
 
 };
 

@@ -42,11 +42,10 @@ public:
     void setStartDate(string startDate = "");
     void setStopDate(string stopDate = "");
 
+    void printAttributes() const;
+
+
+
 };
-
-
-
-void assignCarToCustomer();
-void unassignCarFromCustomer();
 
 #endif //PROSJEKT_BOOKINGSTUFF_H

@@ -161,12 +161,21 @@ void customerMenuSwitch(int choice){
 
 //takes the menu int and start the correct funciton
 void rentalMenuSwitch(int choice){
+    Booking booking;
     switch (choice) {
         case 1:
-            assignCarToCustomer();
+            booking = BookingService::assignCarToBooking();
+            if (booking.getRentalID() == 0){
+                break;  //error
+            }
+            booking = BookingService::assignCustomerToBooking(booking);
+            if (booking.getRentalID() == 0){
+                break;  //error
+            }
+            BookingService::sendBookingToSystem(booking);
             break;
         case 2:
-            unassignCarFromCustomer();
+            BookingService::unassignCarFromCustomer();
             break;
         case 3:
             cout << "Exiting program." << endl;
