@@ -39,7 +39,7 @@ int Booking::getCustomer() const {
 }
 
 string Booking::getStartDate() const {
-    return StartDate);
+    return StartDate;
 }
 
 string Booking::getStopDate() const {

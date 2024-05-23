@@ -5,6 +5,8 @@
 #ifndef PROSJEKT_BOOKINGSTUFF_H
 #define PROSJEKT_BOOKINGSTUFF_H
 
+#include <string> // I don't know why this file suddenly needed to include string when the other ones don't
+
 
 using namespace std;
 
