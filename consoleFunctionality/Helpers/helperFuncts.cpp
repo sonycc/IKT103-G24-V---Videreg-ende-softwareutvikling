@@ -76,8 +76,6 @@ Customer searchCustomer() {
         nextCustomer:
         if (!query.executeStep()) {
             cout << "No Customer found" << endl;
-            // Row(s) found
-            // You can fetch the data here if needed
         } else{
 
             customer.setCustomerNr(query.getColumn(0).getInt());
@@ -203,8 +201,7 @@ Car searchCar() {
 
         if (!query.executeStep()) {
             cout << "No Cars found" << endl;
-            // Row(s) found
-            // You can fetch the data here if needed
+
         } else{
             car.setVIN(query.getColumn(0).getText());
             car.setCarBrand(query.getColumn(1).getText());

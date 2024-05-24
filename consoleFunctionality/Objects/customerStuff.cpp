@@ -49,7 +49,7 @@ string Customer::getClassD() const {
 
 
 
-//s\Setters
+//Setters
 void Customer::setCustomerNr(int customerNr) {
     CustomerNr = customerNr;
 }
