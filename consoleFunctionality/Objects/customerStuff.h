@@ -51,9 +51,4 @@ public:
 
 
 
-
-void addCustomer();
-void editCustomer();
-void removeCustomer();
-
 #endif //PROSJEKT_CUSTOMERSTUFF_H
