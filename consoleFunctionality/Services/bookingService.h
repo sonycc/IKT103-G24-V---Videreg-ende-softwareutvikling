@@ -22,6 +22,7 @@ public:
 
     static void sendBookingToSystem(Booking booking);
 
+    static list<Booking> listAllBookingInDB();
 };
 
 

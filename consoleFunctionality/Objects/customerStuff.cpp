@@ -2,11 +2,9 @@
 // Created by sondr on 07/05/2024.
 //
 
-#include <string>
-#include <iostream>
+
 #include "customerStuff.h"
-#include "SQLiteCpp/Statement.h"
-#include "../SQLiteManager.h"
+
 
 using namespace std;
 
@@ -72,4 +70,17 @@ void Customer::setClassC(string classC) {
 }
 void Customer::setClassD(string classD) {
     ClassD = classD;
+}
+
+void Customer::printAttributes() {
+    cout <<
+         "CustomerNr: " << CustomerNr <<
+         ",Name: " << Name <<
+         ",Age: " << Age <<
+         ",ClassA: " << ClassA <<
+         ",ClassB: " << ClassB <<
+         ",ClassC: " << ClassC <<
+         ",ClassD: " << ClassD <<
+     endl;
+
 }

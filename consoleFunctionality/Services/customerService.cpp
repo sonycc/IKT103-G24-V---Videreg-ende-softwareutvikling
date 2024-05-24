@@ -251,3 +251,26 @@ void CustomerService::removeCustomerFromDB(Customer customer) {
 }
 
 
+
+
+list<Customer> CustomerService::listAllCustomersInDB() {
+
+    list<Customer> customerlist;
+
+    SQLite::Statement query(SQLiteManager::getInstance().getDatabase(), "SELECT * FROM Customers;");
+    while (query.executeStep()) {
+        Customer customer;
+
+        customer.setCustomerNr(query.getColumn(0).getInt());
+        customer.setName(query.getColumn(1).getText());
+        customer.setAge(query.getColumn(2).getInt());
+        customer.setClassA(query.getColumn(3).getText());
+        customer.setClassB(query.getColumn(4).getText());
+        customer.setClassC(query.getColumn(5).getText());
+        customer.setClassD(query.getColumn(6).getText());
+
+        customerlist.push_back(customer);
+
+    }
+    return customerlist;
+}

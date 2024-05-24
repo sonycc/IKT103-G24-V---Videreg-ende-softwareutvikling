@@ -25,7 +25,7 @@ public:
 
 
     //Get all customer from DB
-    static list<Customer> listAllcustomersInDB();
+    static list<Customer> listAllCustomersInDB();
 
 };
 

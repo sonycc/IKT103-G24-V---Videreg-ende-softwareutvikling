@@ -2,52 +2,65 @@
 // Created by arne on 08/05/2024.
 //
 
-#include <iostream>
-#include <vector>
-#include <fstream>
-
-#include "sqlite3.h"
 
 #include "importExportStuff.h"
-#include "../Objects/carStuff.h"
-
-#include "../../json.hpp"
-#include "../SQLiteManager.h"
-
-using json = nlohmann::json;
 
 using namespace std;
 
 
-using json = nlohmann::json;
+json queryToJson(){
 
-json queryToJson(const string& dbFilename, const string& query) {
-    sqlite3* db;
-    sqlite3_stmt* stmt;
-    json result;
-    if (sqlite3_open(dbFilename.c_str(), &db) == SQLITE_OK) {
-        if (sqlite3_prepare_v2(db, query.c_str(), -1, &stmt, nullptr) == SQLITE_OK) {
-            while (sqlite3_step(stmt) == SQLITE_ROW) {
-                json record;
-                for (int i = 0; i < sqlite3_column_count(stmt); ++i) {
-                    const char* value = reinterpret_cast<const char*>(sqlite3_column_text(stmt, i));
-                    if (value) {
-                        record[sqlite3_column_name(stmt, i)] = value;
-                    } else {
-                        record[sqlite3_column_name(stmt, i)] = nullptr;
-                    }
-                }
-                result.push_back(record);
-            }
-            sqlite3_finalize(stmt);
-        } else {
-            cerr << "Failed to prepare statement: " << sqlite3_errmsg(db) << endl;
-        }
-        sqlite3_close(db);
-    } else {
-        cerr << "Cannot open database: " << sqlite3_errmsg(db) << endl;
+    // Get the lists from the static functions in the services
+    std::list<Customer> customers = CustomerService::listAllCustomersInDB();
+    std::list<Booking> bookings = BookingService::listAllBookingInDB();
+    std::list<Car> cars = CarService::listAllCarsInDB();
+
+    // Convert lists to JSON
+    json customersJson = json::array();
+    for (const auto& customer : customers) {
+        json row;
+        row["CustomerNr"] = customer.getCustomerNr();
+        row["Name"] = customer.getName();
+        row["Age"] = customer.getAge();
+        row["ClassA"] = customer.getClassA();
+        row["ClassB"] = customer.getClassB();
+        row["ClassC"] = customer.getClassC();
+        row["ClassD"] = customer.getClassD();
+        customersJson.push_back(row);
     }
-    return result;
+
+    json bookingsJson = json::array();
+    for (const auto& booking : bookings) {
+        json row;
+        row["RentalID"] = booking.getRentalID();
+        row["Car"] = booking.getCar();
+        row["Customer"] = booking.getCustomer();
+        row["Start"] = booking.getStartDate();
+        row["Stop"] = booking.getStopDate();
+        bookingsJson.push_back(row);
+    }
+
+    json carsJson = json::array();
+    for (const auto& car : cars) {
+        json row;
+        row["VIN"] = car.getVIN();
+        row["CarBrand"] = car.getCarBrand();
+        row["CarModel"] = car.getCarModel();
+        row["CarType"] = car.getCarType();
+        row["FuelType"] = car.getFuelType();
+        row["KM"] = car.getKM();
+        row["RegNr"] = car.getRegNr();
+        carsJson.push_back(row);
+    }
+
+    //combine the jsons
+    json completeJson;
+    completeJson["cars"] = carsJson;
+    completeJson["customers"] = customersJson;
+    completeJson["rentals"] = bookingsJson;
+
+    return completeJson;
+
 }
 
 // write JSON data to a file
@@ -129,8 +142,8 @@ void importCostumersFromJSON(json jsonData) {
         }
     } catch (const nlohmann::json::type_error& e) {
         // Handle the JSON parsing error
-        std::cerr << "JSON parsing error: " << e.what() << std::endl;
-    } catch (const std::exception& e) {        cerr << "Exception caught during Customer import: " << e.what() << endl;
+        cerr << "JSON parsing error: " << e.what() << endl;
+    } catch (const exception& e) {        cerr << "Exception caught during Customer import: " << e.what() << endl;
         return;
     }
 
@@ -166,14 +179,8 @@ void importRentalsFromJSON(json jsonData) {
 }
 
 void exportToFile() {
-    json cars = queryToJson(SQLiteManager::getInstance().getDatabase().getFilename(), "SELECT * FROM Cars");
-    json customers = queryToJson(SQLiteManager::getInstance().getDatabase().getFilename(), "SELECT * FROM Customers");
-    json rentals = queryToJson(SQLiteManager::getInstance().getDatabase().getFilename(), "SELECT * FROM Rentals");
 
-    json combinedData;
-    combinedData["cars"] = cars;
-    combinedData["customers"] = customers;
-    combinedData["rentals"] = rentals;
+    json combinedData = queryToJson();
 
     cout << "Please give the export file a name (no file extension): " << endl;
 

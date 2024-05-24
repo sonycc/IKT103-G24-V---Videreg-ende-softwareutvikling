@@ -5,6 +5,9 @@
 #ifndef PROSJEKT_CUSTOMERSTUFF_H
 #define PROSJEKT_CUSTOMERSTUFF_H
 
+#include <string>
+#include <iostream>
+
 using namespace std;
 
 
@@ -47,6 +50,7 @@ public:
     void setClassC(string classC = "");
     void setClassD(string classD = "");
 
+    void printAttributes();
 };
 
 

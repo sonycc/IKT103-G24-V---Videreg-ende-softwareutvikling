@@ -27,13 +27,13 @@ Booking BookingService::assignCarToBooking() {
     cin.ignore();
 
     if(tempInt == 0){
-        tempInt = searchCustomer();
-        if(tempInt == 0){
+        customer = searchCustomer();
+        if(customer.getCustomerNr() == 0){
             return Booking(0);
         }
     }
 
-    booking.setCustomer(tempInt);
+    booking.setCustomer(customer.getCustomerNr());
     return booking;
 }
 Booking BookingService::assignCustomerToBooking(Booking booking) {
@@ -48,12 +48,12 @@ Booking BookingService::assignCustomerToBooking(Booking booking) {
     getline(cin, tempString);
 
     if(tempString == "0"){
-        tempString = searchCar();
-        if (tempString == "0"){
+        car = searchCar();
+        if (car.getVIN() == "0"){
             return Booking(0);
         }
     }
-    booking.setCar(tempString);
+    booking.setCar(car.getVIN());
 
 
 
@@ -94,14 +94,14 @@ Booking BookingService::assignCustomerToBooking(Booking booking) {
 Booking BookingService::unassignCarFromCustomer(){
 
     Booking booking;
+    Car car;
+    Customer customer;
     //init vars
 
     string tempString;
     int tempInt;
 
     int rentalID;
-    string car;
-    int customerNr;
 
     int searchCriteriaSwitch;
     string searchCriteria;
@@ -133,13 +133,14 @@ Booking BookingService::unassignCarFromCustomer(){
             } else if (searchCriteriaSwitch == 1) {
                 cout << "Searching by RentalID!" << endl;
                 searchCriteria = "RentalID";
+
             } else if (searchCriteriaSwitch == 2) {
                 cout << "Searching by Car!" << endl;
                 car = searchCar();
                 searchCriteria = "Car";
             } else if (searchCriteriaSwitch == 3) {
                 cout << "Searching by Customer!" << endl;
-                customerNr = searchCustomer();
+                customer = searchCustomer();
                 searchCriteria = "Customer";
             } else {
                 cout << "Invalid input. Try again." << endl;
@@ -163,9 +164,9 @@ Booking BookingService::unassignCarFromCustomer(){
         if (searchCriteria == "RentalID"){
             query.bind(1, rentalID);
         } else if (searchCriteria == "Car"){
-            query.bind(1, car);
+            query.bind(1, car.getVIN());
         } else if (searchCriteria == "Customer"){
-            query.bind(1, customerNr);
+            query.bind(1, customer.getCustomerNr());
         } else{
             cout << "error, exiting the wizard..." << endl;
             return Booking(0);
@@ -224,6 +225,7 @@ Booking BookingService::unassignCarFromCustomer(){
 
         }
     } while (checker);
+    return Booking(0);
 }
 
 
@@ -242,4 +244,23 @@ void BookingService::sendBookingToSystem(Booking booking){
     query.executeStep();
 }
 
+list<Booking> BookingService::listAllBookingInDB() {
 
+    list<Booking> bookingList;
+
+    SQLite::Statement query(SQLiteManager::getInstance().getDatabase(), "SELECT * FROM Rentals;");
+    while (query.executeStep()) {
+        Booking booking;
+
+        booking.setRentalID(query.getColumn(0).getInt());
+        booking.setCar(query.getColumn(1).getText());
+        booking.setCustomer(query.getColumn(2).getInt());
+        booking.setStartDate(query.getColumn(3).getText());
+        booking.setStopDate(query.getColumn(4).getText());
+
+
+        bookingList.push_back(booking);
+
+    }
+    return bookingList;
+}

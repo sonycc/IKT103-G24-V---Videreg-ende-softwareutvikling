@@ -2,13 +2,8 @@
 // Created by sondr on 07/05/2024.
 //
 
-#include <string>
-#include <ctime>
-#include <iostream>
-#include <regex>
 #include "helperFuncts.h"
-#include "SQLiteCpp/Statement.h"
-#include "../SQLiteManager.h"
+
 
 using namespace std;
 
@@ -28,14 +23,14 @@ string getDate(){
 
 
 
-// Search for customer when (un)assigning a car to a customer
-// Currently it can only get out 1 result. need to fix that
-int searchCustomer() {
+Customer searchCustomer() {
+
+    Customer customer;
 
     int searchCriteriaSwitch;
-    string searchCriteria = "";
-    string searchQuery = "";
-    string queryAnswer = "";
+    string searchCriteria;
+    string searchQuery;
+    string queryAnswer;
     bool searcSuccsess = false;
     bool checker;
 
@@ -84,16 +79,18 @@ int searchCustomer() {
             // Row(s) found
             // You can fetch the data here if needed
         } else{
-            cout << "test" << endl;
-            cout
-                    << "ID: " << query.getColumn(0).getInt()
-                    << ", Name: " << query.getColumn(1).getText()
-                    << ", Age: " << query.getColumn(2).getText()
-                    << ", ClassA: " << query.getColumn(3).getText()
-                    << ", ClassB: " << query.getColumn(4).getText()
-                    << ", ClassC: " << query.getColumn(5).getText()
-                    << ", ClassD: " << query.getColumn(6).getText()
-                    << endl;
+
+            customer.setCustomerNr(query.getColumn(0).getInt());
+            customer.setName(query.getColumn(1).getText());
+            customer.setAge(query.getColumn(2).getInt());
+            customer.setClassA(query.getColumn(3).getText());
+            customer.setClassB(query.getColumn(4).getText());
+            customer.setClassC(query.getColumn(5).getText());
+            customer.setClassD(query.getColumn(6).getText());
+
+            customer.printAttributes();
+
+
 
             cout << "is this correct? (Y/N)" << endl;
             getline(cin, queryAnswer);
@@ -101,7 +98,7 @@ int searchCustomer() {
 
             do {
                 if (queryAnswer == "Yes" or queryAnswer == "yes" or queryAnswer == "Y" or queryAnswer == "y"){
-                    searcSuccsess = true;
+                    searcSuccsess = true;   //never used error, Leaving in case it is used for other things
                     return query.getColumn(0).getInt();
 
                 }else if(queryAnswer == "No" or queryAnswer == "no" or queryAnswer == "N" or queryAnswer == "n"){
@@ -134,7 +131,8 @@ int searchCustomer() {
 
 // Search car when (un)assigning a car to a customer
 // Currently it can only get out 1 result. need to fix that
-string searchCar() {
+Car searchCar() {
+    Car car;
 
     int searchCriteriaSwitch;
     string searchCriteria = "";
@@ -161,7 +159,7 @@ string searchCar() {
             //Check that the VIN is valid
             if (searchCriteriaSwitch == 7) {
                 cout << "Exiting the Vehicle Search..." << endl;
-                return nullptr;
+                return Car(0);
             } else if (searchCriteriaSwitch == 1) {
                 cout << "Searching by VIN!" << endl;
                 searchCriteria = "VIN";
@@ -208,16 +206,16 @@ string searchCar() {
             // Row(s) found
             // You can fetch the data here if needed
         } else{
-            cout << "test" << endl;
-            cout
-                    << "VIN: " << query.getColumn(0).getText()
-                    << ", CarBrand: " << query.getColumn(1).getText()
-                    << ", CarModel: " << query.getColumn(2).getText()
-                    << ", CarType: " << query.getColumn(3).getText()
-                    << ", FuelType: " << query.getColumn(4).getText()
-                    << ", KM: " << query.getColumn(5).getText()
-                    << ", RegNr: " << query.getColumn(6).getText()
-                    << endl;
+            car.setVIN(query.getColumn(0).getText());
+            car.setCarBrand(query.getColumn(1).getText());
+            car.setCarModel(query.getColumn(2).getText());
+            car.setCarType(query.getColumn(3).getText());
+            car.setFuelType(query.getColumn(4).getText());
+            car.setKM(query.getColumn(5).getInt());
+            car.setRegNr(query.getColumn(6).getText());
+
+            car.printAttributes();
+
 
             cout << "is this correct? (Y/N)" << endl;
             getline(cin, queryAnswer);
@@ -226,7 +224,7 @@ string searchCar() {
             do {
                 if (queryAnswer == "Yes" or queryAnswer == "yes" or queryAnswer == "Y" or queryAnswer == "y"){
                     searcSuccsess = true;
-                    return query.getColumn(0).getText();
+                    return car;
 
                 }else if(queryAnswer == "No" or queryAnswer == "no" or queryAnswer == "N" or queryAnswer == "n"){
                     cout << "Try again? (Y/N)" << endl;
@@ -235,12 +233,11 @@ string searchCar() {
                     if (queryAnswer == "Yes" or queryAnswer == "yes" or queryAnswer == "Y" or queryAnswer == "y"){
                         continue;
                     }else if(queryAnswer == "No" or queryAnswer == "no" or queryAnswer == "N" or queryAnswer == "n"){
-                        return nullptr;
+                        return Car(0);
                     } else{
                         cout << "Unknown command, please try again" << endl;
                         checker = false;
                     }
-
                 } else{
                     cout << "Unknown command, please try again" << endl;
                     checker = false;
@@ -249,20 +246,20 @@ string searchCar() {
 
         }
     } while (!searcSuccsess); //This is always true but i'm leaving it here in case i want to do more after a sucessfull search.
-    return nullptr;
+    return Car(0);
 
 }
 
 
-bool checkDATE(const std::string& date) {
-    std::regex pattern(R"(^(\d{4})-(\d{2})-(\d{2})$)");
-    std::smatch match;
+bool checkDATE(const string& date) {
+    regex pattern(R"(^(\d{4})-(\d{2})-(\d{2})$)");
+    smatch match;
 
-    if (std::regex_match(date, match, pattern)) {
+    if (regex_match(date, match, pattern)) {
 
-        int year = std::stoi(match[1]);
-        int month = std::stoi(match[2]);
-        int day = std::stoi(match[3]);
+        int year = stoi(match[1]);
+        int month = stoi(match[2]);
+        int day = stoi(match[3]);
 
         if (year >= 1 && year <= 9999 && month >= 1 && month <= 12 && day >= 1 && day <= 31) {
             return true;
