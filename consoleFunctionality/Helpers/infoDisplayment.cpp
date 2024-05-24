@@ -44,9 +44,9 @@ void showStatisticsCompletedRentals() {
         cout
                 << "RentalID: " << query.getColumn(0).getInt()
                 << ", Car: " << query.getColumn(1).getText()
-                << ", Customer: " << query.getColumn(1).getText()
-                << ", Start: " << query.getColumn(1).getText()
-                << ", Stop: " << query.getColumn(1).getText()
+                << ", Customer: " << query.getColumn(2).getText()
+                << ", Start: " << query.getColumn(3).getText()
+                << ", Stop: " << query.getColumn(4).getText()
                 << std::endl;
     }
 
