@@ -77,25 +77,23 @@ Customer CustomerService::editCustomerWizard() {
 
     //get the values
     do {
-        do{
-            cout << "Please insert the customer nr or 'Exit': " << endl;
-            getline(cin, CustomerNr);
+        cout << "Please insert the customer nr or 'Exit': " << endl;
+        getline(cin, tempString);
 
-            //Check that the VIN is valid
-            if (CustomerNr == "exit" or CustomerNr == "Exit" or CustomerNr == "e" or CustomerNr == "E"){
-                cout << "Exiting the customers wizard" << endl;
-                return Customer(-1, "exit");
-            }
-            else{
-                CustomerNrCheck = true;
-            }
-        } while (!CustomerNrCheck);
+        if (tempString == "exit" or tempString == "Exit" or tempString == "e" or tempString == "E"){
+            cout << "Exiting the customers wizard" << endl;
+            return Customer(-1, "exit");
+        }
+
+        tempInt = stoi(tempString);
+
+        customer.setCustomerNr(tempInt);
 
 
         SQLite::Statement query(SQLiteManager::getInstance().getDatabase(), "SELECT * FROM Customers where CustomerNr = ?");
 
         // Bind the values to the parameters
-        query.bind(1, CustomerNr);
+        query.bind(1, customer.getCustomerNr());
 
         if (!query.executeStep()) {
             cout << "No Customer with that Nr in database" << endl;
@@ -200,7 +198,7 @@ Customer CustomerService::removeCustomerWizard() {
             cout << "Customer with CustomerNr: " << customer.getCustomerNr() << " found! Proceeding with deletion" << endl;
             CustomerNrFound = true;
         }
-    } while (CustomerNrFound);
+    } while (!CustomerNrFound);
 
     return customer;
 

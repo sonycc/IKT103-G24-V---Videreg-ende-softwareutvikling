@@ -104,7 +104,7 @@ void importCarFromJSON(json jsonData) {
             query.bind(3, car["CarModel"].get<string>());
             query.bind(4, car["CarType"].get<string>());
             query.bind(5, car["FuelType"].get<string>());
-            query.bind(6, stoi(car["KM"].get<string>()));
+            query.bind(6, car["KM"].get<int>());
             query.bind(7, car["RegNr"].get<string>());
 
             query.exec();
@@ -129,9 +129,9 @@ void importCostumersFromJSON(json jsonData) {
         // Bind parameters and execute insert statements
         for (auto& costumer : jsonData) {
             SQLite::Statement query(SQLiteManager::getInstance().getDatabase(), "INSERT INTO Customers VALUES (?, ?, ?, ?, ?, ?, ?)");
-            query.bind(1, costumer["CustomerNr"].get<string>());
+            query.bind(1, costumer["CustomerNr"].get<int>());
             query.bind(2, costumer["Name"].get<string>());
-            query.bind(3, costumer["Age"].get<string>());
+            query.bind(3, costumer["Age"].get<int>());
             query.bind(4, costumer["ClassA"].get<string>());
             query.bind(5, costumer["ClassB"].get<string>());
             query.bind(6, costumer["ClassC"].get<string>());
@@ -161,9 +161,9 @@ void importRentalsFromJSON(json jsonData) {
 
         // Bind parameters and execute insert statements
         for (auto& rental : jsonData) {
-            query.bind(1, rental["RentalID"].get<string>());
+            query.bind(1, rental["RentalID"].get<int>());
             query.bind(2, rental["Car"].get<string>());
-            query.bind(3, rental["Customer"].get<string>());
+            query.bind(3, rental["Customer"].get<int>());
             query.bind(4, rental["Start"].get<string>());
             query.bind(5, rental["Stop"].get<string>());
             query.exec();

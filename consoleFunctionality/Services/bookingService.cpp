@@ -31,6 +31,8 @@ Booking BookingService::assignCarToBooking() {
         if(customer.getCustomerNr() == 0){
             return Booking(0);
         }
+    } else{
+        customer.setCustomerNr(tempInt);
     }
 
     booking.setCustomer(customer.getCustomerNr());
@@ -132,8 +134,10 @@ Booking BookingService::unassignCarFromCustomer(){
                 return Booking(0);
             } else if (searchCriteriaSwitch == 1) {
                 cout << "Searching by RentalID!" << endl;
+                cin >> tempInt;
+                cin.ignore();
+                booking.setRentalID(tempInt);
                 searchCriteria = "RentalID";
-
             } else if (searchCriteriaSwitch == 2) {
                 cout << "Searching by Car!" << endl;
                 car = searchCar();
@@ -162,7 +166,7 @@ Booking BookingService::unassignCarFromCustomer(){
         // Bind the values to the parameters
 
         if (searchCriteria == "RentalID"){
-            query.bind(1, rentalID);
+            query.bind(1, booking.getRentalID());
         } else if (searchCriteria == "Car"){
             query.bind(1, car.getVIN());
         } else if (searchCriteria == "Customer"){
